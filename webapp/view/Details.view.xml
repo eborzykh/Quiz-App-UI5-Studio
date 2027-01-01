@@ -1,0 +1,446 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.Details"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:f="sap.f"
+	xmlns:card="sap.f.cards"
+	core:require="{
+		DateTime: 'sap/ui/model/odata/type/DateTime',
+		Time: 'sap/ui/model/odata/type/Time'
+	}">
+
+	<Page
+		title="{i18n>quizDetailsTitle}"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		busy="{details>/busy}"
+		busyIndicatorDelay="0"
+		class="quizAppPage quizDetailsPage">
+		<headerContent>
+			<MenuButton
+				id="quizActions"
+				icon="sap-icon://overflow"
+				type="Transparent"
+				tooltip="{i18n>quizActions}"
+				visible="{= !!${details>/quiz} }"
+				enabled="{= !${details>/busy} }">
+				<menu>
+					<Menu>
+						<items>
+							<MenuItem
+								text="{i18n>publishQuiz}"
+								visible="{= ${details>/isOwner} &amp;&amp; ${details>/quiz/Published} !== 'X' }"
+								press=".onPublishQuiz" />
+							<MenuItem
+								text="{i18n>unpublishQuiz}"
+								visible="{= ${details>/isOwner} &amp;&amp; ${details>/quiz/Published} === 'X' }"
+								press=".onUnpublishQuiz" />
+						</items>
+					</Menu>
+				</menu>
+			</MenuButton>
+		</headerContent>
+		<content>
+			<VBox class="quizDetailsContent">
+				<VBox class="quizDetailsHeader">
+					<Title
+						id="quizDetailsHeader"
+						text="{details>/quiz/Description}"
+						level="H1"
+						wrapping="true" />
+				</VBox>
+
+				<VBox class="quizDetailsPrimaryActions">
+					<HBox
+						justifyContent="Start"
+						wrap="Wrap"
+						class="quizDetailsActionRow">
+						<Button
+							id="startLearningButton"
+							text="{i18n>startLearningMode}"
+							icon="sap-icon://play"
+							type="Emphasized"
+							enabled="{= !${details>/busy} &amp;&amp; !!${details>/quiz} &amp;&amp; ${details>/canStart} }"
+							press=".onStartLearningMode"
+							class="quizDetailsPrimaryButton" />
+						<Button
+							id="startExamButton"
+							text="{i18n>startExamMode}"
+							icon="sap-icon://calendar"
+							type="Emphasized"
+							enabled="{= !${details>/busy} &amp;&amp; !!${details>/quiz} &amp;&amp; ${details>/canStart} }"
+							press=".onOpenExamSettings"
+							class="quizDetailsPrimaryButton" />
+					</HBox>
+					<MessageStrip
+						text="{i18n>noQuestionsAvailableForQuiz}"
+						type="Warning"
+						showIcon="true"
+						visible="{= !${details>/hasParts} &amp;&amp; !!${details>/quiz} &amp;&amp; ${details>/availableQuestionCount} === 0 }" />
+				</VBox>
+
+				<f:Card
+					visible="{details>/hasQuestions}"
+					class="quizDetailsSection quizDetailsCloneCard"
+					width="100%">
+					<f:content>
+						<HBox
+							alignItems="Center"
+							justifyContent="SpaceBetween"
+							wrap="Wrap"
+							class="quizDetailsCloneCardContent">
+							<HBox alignItems="Center" class="quizDetailsCloneCardInfo">
+								<core:Icon
+									src="sap-icon://duplicate"
+									size="2rem"
+									decorative="true"
+									class="quizDetailsCloneCardIcon" />
+								<VBox>
+									<Title text="{i18n>cloneQuizCardTitle}" level="H3" />
+									<Text text="{i18n>cloneQuizCardDescription}" />
+								</VBox>
+							</HBox>
+							<Button
+								text="{i18n>cloneQuizCardAction}"
+								icon="sap-icon://duplicate"
+								type="Emphasized"
+								enabled="{= !${details>/busy} &amp;&amp; !${details>/aiCloneLoading} }"
+								press=".onOpenAICloneDialog" />
+						</HBox>
+					</f:content>
+				</f:Card>
+
+				<Panel
+					headerText="{i18n>parts}"
+					visible="{details>/hasParts}"
+					class="quizDetailsSection quizDetailsParts">
+					<content>
+						<List
+							id="partsList"
+							items="{details>/parts}"
+							noDataText="{i18n>noParts}"
+							showSeparators="Inner">
+							<CustomListItem>
+								<CheckBox
+									text="{details>Description}"
+									selected="{details>selected}"
+									select=".onPartSelected"
+									width="100%" />
+							</CustomListItem>
+						</List>
+						<MessageStrip
+							text="{i18n>selectOnePart}"
+							type="Information"
+							showIcon="true"
+							visible="{= ${details>/selectedPartIds}.length === 0 }"
+							class="sapUiSmallMargin" />
+						<MessageStrip
+							text="{i18n>noSelectedPartQuestions}"
+							type="Warning"
+							showIcon="true"
+							visible="{= ${details>/hasParts} &amp;&amp; ${details>/selectedPartIds}.length > 0 &amp;&amp; ${details>/availableQuestionCount} === 0 }"
+							class="sapUiSmallMargin" />
+					</content>
+				</Panel>
+
+				<Panel
+					headerText="{i18n>progressDetails}"
+					class="quizDetailsSection quizDetailsProgress">
+					<content>
+						<HBox
+							alignItems="Center"
+							justifyContent="SpaceAround"
+							wrap="Wrap"
+							class="quizDetailsProgressLayout">
+							<VBox alignItems="Center" class="quizDetailsChart">
+								<core:HTML
+									id="progressDonut"
+									preferDOM="true" />
+								<VBox alignItems="Center" justifyContent="Center" class="quizDetailsCompletionOverlay">
+									<Title
+										text="{= ${details>/progress/completionPercent} + '%' }"
+										level="H2"
+										class="quizDetailsCompletionValue" />
+									<Text
+										text="{i18n>completed}"
+										class="quizDetailsCompletionLabel" />
+								</VBox>
+							</VBox>
+							<VBox class="quizDetailsProgressCounts">
+								<HBox justifyContent="SpaceBetween" class="quizDetailsProgressRow">
+									<HBox alignItems="Center" class="quizDetailsProgressLabelGroup">
+										<core:Icon src="sap-icon://circle-task-2" decorative="true" class="quizDetailsProgressIndicator quizDetailsPositive" />
+										<Text text="{i18n>correct}" class="quizDetailsProgressLabel" />
+									</HBox>
+									<ObjectNumber number="{details>/progress/correct}" emphasized="true" />
+								</HBox>
+								<HBox justifyContent="SpaceBetween" class="quizDetailsProgressRow">
+									<HBox alignItems="Center" class="quizDetailsProgressLabelGroup">
+										<core:Icon src="sap-icon://circle-task-2" decorative="true" class="quizDetailsProgressIndicator quizDetailsImproved" />
+										<Text text="{i18n>improvedAnswers}" class="quizDetailsProgressLabel" />
+									</HBox>
+									<ObjectNumber number="{details>/progress/improved}" emphasized="true" />
+								</HBox>
+								<HBox justifyContent="SpaceBetween" class="quizDetailsProgressRow">
+									<HBox alignItems="Center" class="quizDetailsProgressLabelGroup">
+										<core:Icon src="sap-icon://circle-task-2" decorative="true" class="quizDetailsProgressIndicator quizDetailsNegative" />
+										<Text text="{i18n>incorrect}" class="quizDetailsProgressLabel" />
+									</HBox>
+									<ObjectNumber number="{details>/progress/incorrect}" emphasized="true" />
+								</HBox>
+								<HBox justifyContent="SpaceBetween" class="quizDetailsProgressRow">
+									<HBox alignItems="Center" class="quizDetailsProgressLabelGroup">
+										<core:Icon src="sap-icon://circle-task-2" decorative="true" class="quizDetailsProgressIndicator quizDetailsUnanswered" />
+										<Text text="{i18n>unansweredAnswers}" class="quizDetailsProgressLabel" />
+									</HBox>
+									<ObjectNumber number="{details>/progress/unanswered}" emphasized="true" />
+								</HBox>
+								<HBox justifyContent="SpaceBetween" class="quizDetailsProgressRow quizDetailsTotalRow">
+									<Text text="{i18n>totalQuestions}" class="quizDetailsProgressLabel" />
+									<ObjectNumber number="{details>/progress/total}" emphasized="true" />
+								</HBox>
+							</VBox>
+						</HBox>
+					</content>
+				</Panel>
+
+				<VBox class="quizDetailsSection quizDetailsAbout">
+					<ScrollContainer horizontal="true" vertical="false">
+						<HBox id="quizAboutList" class="quizDetailsAboutRow">
+							<Text
+								text="{i18n>uploadedBy}: {details>/quiz/Upload_By_Name}"
+								wrapping="false" />
+							<Text
+								text="{i18n>uploadedOn}: {path: 'details>/quiz/UploadOn', type: 'DateTime', constraints: {displayFormat: 'Date'}}"
+								wrapping="false" />
+							<Text
+								text="{i18n>uploadedAt}: {path: 'details>/quiz/UploadAt', type: 'Time', formatOptions: {style: 'short'}}"
+								wrapping="false" />
+						</HBox>
+					</ScrollContainer>
+				</VBox>
+			</VBox>
+		</content>
+		<dependents>
+			<Dialog
+				id="examSettingsDialog"
+				class="quizActionDialog quizDialogTheme"
+				title="{i18n>examSettingsTitle}"
+				contentWidth="32rem"
+				stretch="{device>/system/phone}"
+				verticalScrolling="true">
+				<content>
+					<VBox>
+						<form:Form editable="true">
+							<form:layout>
+								<form:ColumnLayout
+									columnsM="1"
+									columnsL="1"
+									columnsXL="1"
+									labelCellsLarge="12" />
+							</form:layout>
+							<form:formContainers>
+								<form:FormContainer>
+									<form:formElements>
+										<form:FormElement>
+											<form:label>
+												<Label
+													text="{i18n>examQuestionCount}"
+													labelFor="examQuestionCountInput"
+													required="true" />
+											</form:label>
+											<form:fields>
+												<StepInput
+													id="examQuestionCountInput"
+													value="{details>/examQuestionCount}"
+													min="1"
+													max="{details>/availableQuestionCount}"
+													step="1"
+													width="10rem" />
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label
+													text="{i18n>examTimeLimit}"
+													labelFor="examTimeLimitInput"
+													required="true" />
+											</form:label>
+											<form:fields>
+												<StepInput
+													id="examTimeLimitInput"
+													value="{details>/examTimeLimitMinutes}"
+													min="1"
+													step="1"
+													width="10rem" />
+											</form:fields>
+										</form:FormElement>
+									</form:formElements>
+								</form:FormContainer>
+							</form:formContainers>
+						</form:Form>
+					</VBox>
+				</content>
+				<beginButton>
+					<Button
+						id="examStartButton"
+						text="{i18n>startExamMode}"
+						type="Emphasized"
+						press=".onStartExam" />
+				</beginButton>
+				<endButton>
+					<Button
+						text="{i18n>cancel}"
+						press=".onCancelExam" />
+				</endButton>
+			</Dialog>
+			<Dialog
+				id="aiCloneDialog"
+				class="quizActionDialog quizDialogTheme"
+				title="{i18n>cloneQuizWithAI}"
+				busy="{aiClone>/busy}"
+				afterClose=".onAICloneDialogAfterClose"
+				contentWidth="32rem"
+				stretch="{device>/system/phone}"
+				verticalScrolling="true">
+				<content>
+					<VBox>
+						<MessageStrip
+							text="{aiClone>/optionsWarning}"
+							type="Warning"
+							showIcon="true"
+							visible="{= !!${aiClone>/optionsWarning} }"
+							class="sapUiSmallMarginBottom" />
+						<MessageStrip
+							text="{i18n>demoDialogPreviewNotice}"
+							type="Information"
+							showIcon="true"
+							visible="{runtime>/isDemoMode}"
+							class="sapUiSmallMarginBottom" />
+						<form:Form editable="true">
+							<form:layout>
+								<form:ColumnLayout
+									columnsM="1"
+									columnsL="1"
+									columnsXL="1"
+									labelCellsLarge="12" />
+							</form:layout>
+							<form:formContainers>
+								<form:FormContainer>
+									<form:formElements>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiNewQuizName}" />
+											</form:label>
+											<form:fields>
+												<Input
+													id="aiCloneName"
+													value="{aiClone>/p_Name}"
+													maxLength="100"
+													width="100%" />
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiNumberOfQuestions}" />
+											</form:label>
+											<form:fields>
+												<StepInput
+													id="aiCloneCount"
+													value="{aiClone>/p_Count}"
+													min="1"
+													max="32767"
+													step="1"
+													width="10rem" />
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiDifficulty}" />
+											</form:label>
+											<form:fields>
+												<Select
+													id="aiCloneDifficulty"
+													selectedKey="{aiClone>/p_Difficulty}"
+													items="{aiClone>/difficultyOptions}"
+													enabled="{= ${aiClone>/difficultyOptions}.length > 0 }"
+													width="100%">
+													<core:Item
+														key="{aiClone>Difficulty}"
+														text="{aiClone>DifficultyText}" />
+												</Select>
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiProgress}" />
+											</form:label>
+											<form:fields>
+												<Select
+													id="aiCloneProgress"
+													selectedKey="{aiClone>/p_Progress}"
+													items="{aiClone>/progressOptions}"
+													enabled="{= ${aiClone>/progressOptions}.length > 0 }"
+													width="100%">
+													<core:Item
+														key="{aiClone>Progress}"
+														text="{aiClone>ProgressText}" />
+												</Select>
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiApiKey}" />
+											</form:label>
+											<form:fields>
+												<Input
+													id="aiCloneKey"
+													value="{aiClone>/p_Key}"
+													type="Password"
+													maxLength="50"
+													autocomplete="false"
+													width="100%" />
+											</form:fields>
+										</form:FormElement>
+										<form:FormElement>
+											<form:label>
+												<Label text="{i18n>aiModel}" />
+											</form:label>
+											<form:fields>
+												<Select
+													id="aiCloneModel"
+													selectedKey="{aiClone>/p_Model}"
+													items="{aiClone>/modelOptions}"
+													enabled="{= ${aiClone>/modelOptions}.length > 0 }"
+													width="100%">
+													<core:Item
+														key="{aiClone>Model}"
+														text="{aiClone>ModelText}" />
+												</Select>
+											</form:fields>
+										</form:FormElement>
+									</form:formElements>
+								</form:FormContainer>
+							</form:formContainers>
+						</form:Form>
+					</VBox>
+				</content>
+				<beginButton>
+					<Button
+						text="{i18n>cloneQuiz}"
+						type="Emphasized"
+						enabled="{= !${runtime>/isDemoMode} &amp;&amp; !${aiClone>/busy} }"
+						press=".onSubmitAIQuizClone" />
+				</beginButton>
+				<endButton>
+					<Button
+						text="{i18n>cancel}"
+						press=".onCancelAIClone" />
+				</endButton>
+			</Dialog>
+		</dependents>
+	</Page>
+</mvc:View>

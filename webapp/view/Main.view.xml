@@ -1,0 +1,147 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.Main"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	core:require="{
+		DateTime: 'sap/ui/model/odata/type/DateTime',
+		Formatter: 'io/github/eborzykh/quizstudio/model/formatter'
+	}">
+
+	<Page
+		title="{i18n>appTitle}"
+		showNavButton="true"
+		navButtonPress=".onBackToWelcome"
+		busy="{list>/busy}"
+		busyIndicatorDelay="0"
+		class="quizAppPage quizListPage">
+		<headerContent>
+			<MenuButton
+				id="quizCreateActions"
+				icon="sap-icon://add"
+				type="Transparent"
+				tooltip="{i18n>quizCreationActions}"
+				enabled="{= !${list>/busy} &amp;&amp; !${aiCreate>/busy} &amp;&amp; !${trivia>/busy} }">
+				<menu>
+					<Menu>
+						<items>
+							<MenuItem
+								text="{i18n>createQuizWithAI}"
+								press=".onOpenAICreateDialog" />
+							<MenuItem
+								text="{i18n>createQuizWithTrivia}"
+								press=".onOpenTriviaDialog" />
+						</items>
+					</Menu>
+				</menu>
+			</MenuButton>
+		</headerContent>
+		<content>
+			<VBox class="quizFilters sapUiSmallMarginBegin sapUiSmallMarginEnd sapUiSmallMarginTop">
+				<SearchField
+					width="100%"
+					placeholder="{i18n>searchQuizzes}"
+					liveChange=".onSearch" />
+				<HBox
+					wrap="Wrap"
+					class="quizFilterSelects sapUiSmallMarginTop">
+					<Select
+						id="publisherFilter"
+						width="12rem"
+						selectedKey="all"
+						change=".onPublisherFilterChanged"
+						items="{list>/publisherOptions}">
+						<items>
+							<core:Item key="{list>key}" text="{list>text}" />
+						</items>
+					</Select>
+					<Select
+						id="quizSort"
+						width="12rem"
+						selectedKey="recent"
+						change=".onQuizSortChanged"
+						class="sapUiSmallMarginBegin">
+						<items>
+							<core:Item key="name" text="{i18n>quizName}" />
+							<core:Item key="recent" text="{i18n>recentlyAdded}" />
+							<core:Item key="played" text="{i18n>mostPlayed}" />
+							<core:Item key="attended" text="{i18n>lastAttended}" />
+							<core:Item key="progressed" text="{i18n>mostProgressed}" />
+						</items>
+					</Select>
+				</HBox>
+			</VBox>
+			<f:GridContainer
+				id="quizList"
+				items="{list>/quizzes}"
+				snapToRow="true"
+				class="quizCardsGrid sapUiSmallMargin">
+				<f:layout>
+					<f:GridContainerSettings rowSize="20rem" columnSize="20rem" gap="1rem" />
+				</f:layout>
+				<f:layoutXS>
+					<f:GridContainerSettings rowSize="20rem" columnSize="16rem" gap="1rem" />
+				</f:layoutXS>
+				<f:layoutS>
+					<f:GridContainerSettings rowSize="20rem" columnSize="16rem" gap="1rem" />
+				</f:layoutS>
+				<f:items>
+					<VBox class="quizSpecCard">
+						<Title
+							text="{list>Description}"
+							level="H3"
+							wrapping="true"
+							class="quizSpecCardTitle" />
+						<ObjectStatus
+							text="{= ${list>Published} === 'X' ? ${i18n>published} : ${i18n>notPublished} }"
+							state="{= ${list>Published} === 'X' ? 'Success' : 'None' }"
+							inverted="true"
+							class="quizSpecCardStatus" />
+						<HBox alignItems="Center" class="quizSpecCardProgress">
+							<core:HTML
+								content="{path: 'list>completionPercent', formatter: 'Formatter.formatRadialProgress'}"
+								sanitizeContent="false" />
+							<VBox class="quizSpecCardProgressText">
+								<Text text="{i18n>progress}" class="quizSpecCardLabel" />
+								<Text text="{list>completionLabel}" class="quizSpecCardValue" />
+							</VBox>
+						</HBox>
+						<VBox class="quizSpecCardDetails">
+							<HBox class="quizSpecCardDetail">
+								<Label text="{i18n>uploadedBy}" class="quizSpecCardLabel" />
+								<Text text="{list>Upload_By_Name}" class="quizSpecCardValue" />
+							</HBox>
+							<HBox class="quizSpecCardDetail">
+								<Label text="{i18n>uploadedOn}" class="quizSpecCardLabel" />
+								<Text
+									text="{path: 'list>UploadOn', type: 'DateTime', constraints: {displayFormat: 'Date'}}"
+									class="quizSpecCardValue" />
+							</HBox>
+							<HBox class="quizSpecCardDetail">
+								<Label text="{i18n>questionsLabel}" class="quizSpecCardLabel" />
+								<Text text="{list>Question_Count}" class="quizSpecCardValue" />
+							</HBox>
+						</VBox>
+						<Button
+							text="{i18n>goToQuiz}"
+							type="Emphasized"
+							width="100%"
+							class="quizSpecCardAction"
+							press=".onOpenQuizCard" />
+					</VBox>
+				</f:items>
+			</f:GridContainer>
+			<Text
+				id="noQuizzesMessage"
+				text="{= ${runtime>/isDemoMode} ? ${i18n>noQuizzesDemo} : ${i18n>noQuizzes} }"
+				visible="{= ${list>/quizzes}.length === 0 }"
+				class="sapUiMediumMargin sapUiContentLabelColor" />
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="io.github.eborzykh.quizstudio.view.fragment.QuizCreationDialogs" type="XML" />
+		</dependents>
+	</Page>
+</mvc:View>

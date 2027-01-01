@@ -1,0 +1,136 @@
+.quizPlayContent {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 64rem;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+.quizQuestionAnswerColumn {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 75ch;
+	align-self: center;
+}
+
+.quizPartDescription {
+	margin-bottom: 0.75rem;
+}
+
+.quizQuestionText {
+	display: block;
+	width: 100%;
+	margin-bottom: 1.5rem;
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1.5;
+	white-space: normal;
+}
+
+.quizQuestionAnswerColumn .sapMRbG,
+.quizQuestionAnswerColumn .sapMRbG .sapMRb,
+.quizQuestionAnswerColumn .sapMCb {
+	width: 100%;
+}
+
+.quizQuestionAnswerColumn .sapMRbG,
+.quizQuestionAnswerColumn .sapMList {
+	padding-top: 0.75rem;
+	border-top: 1px solid rgba(119, 221, 245, 0.18);
+}
+
+.quizQuestionAnswerColumn .sapMRbG .sapMRb,
+.quizQuestionAnswerColumn .sapMCb {
+	box-sizing: border-box;
+	display: flex;
+	align-items: flex-start;
+	column-gap: 0.75rem;
+	height: auto;
+	min-width: 0;
+	border: 1px solid rgba(111, 209, 242, 0.36);
+	border-radius: 0.5rem;
+	background: rgba(8, 29, 46, 0.92);
+}
+
+.quizQuestionAnswerColumn .sapMRbG .sapMRb {
+	margin-bottom: 0.5rem;
+	padding: 0.5rem 0.75rem;
+	padding-left: calc(0.25rem - 1px);
+	column-gap: 0.25rem;
+}
+
+.quizQuestionAnswerColumn .sapMRbG .sapMRbB {
+	align-self: center;
+	transform: none;
+}
+
+.quizQuestionAnswerColumn .sapMList .sapMCbBg {
+	left: calc(0.75rem - 2px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.quizQuestionAnswerColumn .sapMRbG .sapMRbBLabel,
+.quizQuestionAnswerColumn .sapMCbLabel {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	min-width: 0;
+	max-width: none;
+	overflow: visible;
+	overflow-wrap: anywhere;
+	white-space: normal;
+	text-overflow: clip;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.quizQuestionAnswerColumn .sapMRbG .sapMRbBLabel {
+	height: auto;
+	min-height: 2rem;
+}
+
+.quizQuestionAnswerColumn .sapMCbLabel {
+	margin-left: calc(0.5rem - 2px);
+}
+
+.quizQuestionAnswerColumn .sapMList .sapMLIB,
+.quizQuestionAnswerColumn .sapMList .sapMLIBContent {
+	height: auto;
+	min-height: 0;
+}
+
+.quizQuestionAnswerColumn .sapMList .sapMLIB {
+	margin-bottom: 0.5rem;
+	border: 1px solid rgba(111, 209, 242, 0.36);
+	border-radius: 0.5rem;
+	background: rgba(8, 29, 46, 0.92);
+}
+
+.quizQuestionAnswerColumn .sapMList .sapMLIBContent {
+	padding: 0;
+}
+
+.quizQuestionAnswerColumn .sapMList .sapMCb {
+	min-height: 2.75rem;
+	padding-block: 0.75rem;
+}
+
+@media (max-width: 599px) {
+	.quizPlayContent {
+		padding: 1.25rem 1rem;
+	}
+
+	.quizPartDescription {
+		margin-bottom: 0.5rem;
+	}
+
+	.quizQuestionText {
+		margin-bottom: 1rem;
+		font-size: 1.125rem;
+	}
+
+	.quizQuestionAnswerColumn .sapMRbG .sapMRbBLabel,
+	.quizQuestionAnswerColumn .sapMCbLabel {
+		font-size: 0.9rem;
+	}
+}

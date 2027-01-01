@@ -1,0 +1,192 @@
+.quizDetailsContent {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 72rem;
+	margin: 0 auto;
+	padding: 1.5rem 2rem 3rem;
+}
+
+.quizDetailsHeader {
+	width: 100%;
+	margin-bottom: 1.25rem;
+	padding: 1.5rem 1.75rem;
+	background:
+		linear-gradient(135deg, rgba(11, 97, 175, 0.10), rgba(11, 97, 175, 0.02)),
+		var(--sapList_Background, var(--sapBackgroundColor));
+	border-inline-start: 0.25rem solid var(--sapBrandColor);
+	border-radius: var(--sapElement_BorderCornerRadius, 0.5rem);
+}
+
+.quizDetailsHeader .sapMTitle {
+	font-size: 2rem;
+	line-height: 1.2;
+}
+
+.quizDetailsPrimaryActions {
+	margin-bottom: 1.25rem;
+}
+
+.quizDetailsActionRow {
+	gap: 0.75rem;
+}
+
+.quizDetailsPrimaryButton {
+	min-width: 11rem;
+}
+
+.quizDetailsCloneCard {
+	width: 100%;
+}
+
+.quizDetailsCloneCardContent {
+	min-height: 5.5rem;
+	padding: 0.75rem 1rem;
+	gap: 1rem;
+}
+
+.quizDetailsCloneCardInfo {
+	flex: 1 1 16rem;
+}
+
+.quizDetailsCloneCardIcon {
+	margin-inline-end: 0.75rem;
+	color: var(--sapHighlightColor);
+}
+
+.quizDetailsSection {
+	margin-bottom: 1.25rem;
+	overflow: hidden;
+}
+
+.quizDetailsProgressLayout {
+	width: 100%;
+	min-height: 14rem;
+	padding: 1.25rem;
+}
+
+.quizDetailsChart {
+	width: 45%;
+	min-width: 12rem;
+	position: relative;
+}
+
+.quizDetailsCompletionOverlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.quizDetailsCompletionValue {
+	font-size: 2.25rem;
+	line-height: 1;
+}
+
+.quizDetailsCompletionLabel {
+	margin-top: 0.25rem;
+	color: var(--sapContent_LabelColor);
+	font-size: 0.75rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.quizDetailsProgressCounts {
+	width: 45%;
+	min-width: 16rem;
+}
+
+.quizDetailsProgressRow {
+	align-items: center;
+	padding: 0.55rem 0;
+	border-bottom: 1px solid rgba(119, 221, 245, 0.16);
+}
+
+.quizDetailsProgressRow:last-child {
+	border-bottom: 0;
+}
+
+.quizDetailsProgressLabelGroup {
+	gap: 0.5rem;
+}
+
+.quizDetailsProgressIndicator {
+	font-size: 0.6rem;
+}
+
+.quizDetailsProgressLabel {
+	font-weight: 400;
+}
+
+.quizDetailsPositive {
+	color: var(--sapPositiveTextColor);
+}
+
+.quizDetailsImproved {
+	color: var(--sapPositiveTextColor);
+	opacity: 0.7;
+}
+
+.quizDetailsNegative {
+	color: var(--sapNegativeTextColor);
+}
+
+.quizDetailsUnanswered {
+	color: var(--sapContent_LabelColor);
+}
+
+.quizDetailsTotalRow {
+	margin-top: 0.25rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid rgba(119, 221, 245, 0.24);
+	font-weight: 700;
+}
+
+.quizDetailsTotalRow .quizDetailsProgressLabel,
+.quizDetailsTotalRow .sapMObjectNumberText {
+	color: var(--sapContent_HeadingColor);
+}
+
+.quizDetailsAboutRow {
+	gap: 1.5rem;
+	padding: 0.75rem 1rem;
+}
+
+.quizDetailsAboutRow .sapMText {
+	color: var(--sapContent_LabelColor);
+}
+
+@media (max-width: 599px) {
+	.quizDetailsContent {
+		padding: 1rem 1rem 2rem;
+	}
+
+	.quizDetailsHeader {
+		padding: 1.25rem;
+	}
+
+	.quizDetailsHeader .sapMTitle {
+		font-size: 1.5rem;
+	}
+
+	.quizDetailsActionRow,
+	.quizDetailsPrimaryButton {
+		width: 100%;
+	}
+
+	.quizDetailsChart,
+	.quizDetailsProgressCounts {
+		width: 100%;
+	}
+
+	.quizDetailsCloneCardContent,
+	.quizDetailsCloneCardContent > .sapMBtn {
+		width: 100%;
+	}
+
+	.quizDetailsCloneCardContent > .sapMBtn {
+		justify-content: center;
+	}
+
+	.quizDetailsProgressCounts {
+		margin-top: 1rem;
+	}
+}

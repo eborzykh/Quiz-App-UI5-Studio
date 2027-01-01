@@ -1,0 +1,642 @@
+.welcomePage {
+	--welcome-cyan: #55e8ff;
+	--welcome-cyan-soft: rgba(85, 232, 255, 0.2);
+	--welcome-surface: rgba(8, 29, 46, 0.92);
+	--welcome-surface-strong: rgba(12, 42, 59, 0.92);
+	--welcome-border: rgba(119, 221, 245, 0.26);
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.28), rgba(3, 13, 23, 0.34)),
+		url("../images/welcome-background-generated.png") center bottom / cover no-repeat,
+		radial-gradient(circle at 14% 12%, rgba(200, 239, 255, 0.8) 0 1px, transparent 2px),
+		radial-gradient(circle at 70% 25%, rgba(184, 232, 255, 0.55) 0 1px, transparent 2px),
+		radial-gradient(circle at 84% 8%, rgba(30, 104, 151, 0.4), transparent 30rem),
+		radial-gradient(ellipse at 50% 100%, rgba(156, 83, 42, 0.24), transparent 55%),
+		linear-gradient(145deg, #040d19, #0b1c2c 55%, #06111f);
+	background-size: auto, cover, 13rem 17rem, 19rem 23rem, auto, auto, auto;
+}
+
+.welcomePage .sapMPageBgStandard,
+.welcomePage .sapMPageScroll {
+	background: transparent;
+}
+
+.welcomePage .sapMPageScroll {
+	padding-bottom: 2rem;
+}
+
+.welcomePageContent {
+	width: min(100% - 2rem, 90rem);
+	max-width: none;
+	margin: 0 auto;
+	padding-top: 1rem;
+	color: #edfaff;
+}
+
+.noBackendPage {
+	min-height: 60vh;
+}
+
+.welcomeHero {
+	position: relative;
+	overflow: hidden;
+	padding: 2.75rem;
+	border: 1px solid rgba(115, 205, 239, 0.38);
+	border-radius: 0.9rem;
+	background:
+		linear-gradient(90deg, rgba(3, 13, 23, 0.93), rgba(3, 13, 23, 0.45) 42%, rgba(3, 13, 23, 0) 80%),
+		url("../images/welcome-hero.svg?v=3") center / cover no-repeat,
+		radial-gradient(circle at 69% 25%, #d0f8ff 0 1px, transparent 2px),
+		radial-gradient(circle at 90% 60%, #8bdfff 0 1px, transparent 2px),
+		radial-gradient(ellipse at 73% 80%, rgba(28, 104, 152, 0.52), transparent 48%),
+		linear-gradient(100deg, #071522 5%, #0b2338 60%, #071521);
+	background-position: center, right top, center, center, center, center;
+	background-size: auto, cover, 9rem 7rem, 12rem 11rem, auto, auto;
+	box-shadow: inset 0 -1px 0 rgba(244, 174, 109, 0.45), 0 0.7rem 2rem rgba(0, 0, 0, 0.3);
+}
+
+.welcomeHeroEyebrow {
+	position: relative;
+	z-index: 1;
+	color: var(--welcome-cyan);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.12rem;
+	text-transform: uppercase;
+}
+
+.welcomeHero .sapMTitle {
+	position: relative;
+	z-index: 1;
+	font-size: 2.25rem;
+	line-height: 1.15;
+	color: #f5fcff;
+}
+
+.welcomeHero .sapMText {
+	position: relative;
+	z-index: 1;
+	max-width: 44rem;
+	font-size: 1.05rem;
+	color: #c5dbe2;
+}
+
+.welcomeHero .welcomeHeroEyebrow {
+	color: #8be8ff;
+	font-size: 0.75rem;
+}
+
+.welcomePage .sapMTitle,
+.welcomePage .sapMPanelHdr,
+.welcomePage .sapMLabel,
+.welcomePage .sapMText,
+.welcomePage .sapMObjectNumberText,
+.welcomePage .sapMObjectNumberUnit {
+	color: inherit;
+}
+
+.welcomePage > .sapMPageHeader,
+.welcomePage .sapMPanel,
+.welcomePage .sapFCard {
+	border-color: var(--welcome-border);
+	background: var(--welcome-surface);
+	box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.22);
+}
+
+.welcomePage .sapMPanelHdr {
+	border-bottom-color: var(--welcome-border);
+	background: #102c40 !important;
+	color: #effcff;
+}
+
+.welcomePage .sapMPanelContent,
+.welcomePage .sapMList,
+.welcomePage .sapMListUl,
+.welcomePage .sapMListTbl {
+	background: transparent;
+}
+
+.welcomePage .sapMListTblHeaderCell {
+	border-bottom-color: var(--welcome-border);
+	background: #102c40;
+}
+
+.welcomePage .sapMListTblHeader {
+	background: #102c40 !important;
+}
+
+.welcomePage .sapMListTblCell,
+.welcomePage .sapMLIB {
+	border-bottom-color: rgba(119, 221, 245, 0.14);
+	background: transparent;
+	color: #dceff4;
+}
+
+.welcomePage .sapMBtnInner.sapMBtnEmphasized {
+	border-color: #75e7ff;
+	border-radius: 1rem;
+	background: linear-gradient(180deg, #126182, #063852);
+	color: #ffffff;
+	box-shadow: inset 0 0 0.4rem rgba(85, 232, 255, 0.4), 0 0 0.6rem rgba(85, 232, 255, 0.3);
+}
+
+.welcomePage .sapMPI {
+	border: 1px solid rgba(119, 221, 245, 0.18);
+	background: rgba(119, 221, 245, 0.14);
+}
+
+.welcomePage .sapMPIBar {
+	background: linear-gradient(90deg, #28c9e7, #7beeff);
+}
+
+.welcomePage .sapMPIText {
+	color: #e8fbff;
+}
+
+.welcomePage .sapMScrollContScroll {
+	scrollbar-width: none;
+}
+
+.welcomePage .sapMScrollContScroll::-webkit-scrollbar {
+	display: none;
+}
+
+.welcomeActionCard,
+.welcomeContinueCard,
+.welcomeRecommendedCard {
+	border: 1px solid var(--welcome-border);
+	background: var(--welcome-surface);
+}
+
+.welcomePage .sapFCardHeader,
+.welcomePage .sapFCardContent {
+	background: transparent;
+}
+
+.welcomePage .sapFCardHeader .sapFCardTitle,
+.welcomePage .sapFCardHeader .sapFCardSubtitle {
+	color: #effcff;
+}
+
+.welcomePage .sapFCardHeader .sapFCardSubtitle,
+.welcomePage .sapMText,
+.welcomePage .sapMLabel {
+	color: #bfd5dc;
+}
+
+.welcomePage .sapFCardHeader .sapFCardTitle {
+	color: #f2fbff;
+}
+
+.welcomePage .sapMObjectNumber {
+	color: #eaf8ff;
+}
+
+.welcomeAchievementCard .sapMObjStatusText {
+	color: #d7ecf2;
+}
+
+.welcomeAchievementCard .sapMObjStatusSuccess .sapMObjStatusText {
+	color: #90e7ad;
+}
+
+.welcomePage .welcomeActionCard,
+.welcomePage .welcomeContinueCard,
+.welcomePage .welcomeRecommendedCard,
+.welcomePage .welcomeInsightsPanel,
+.welcomePage .welcomeProgressCard {
+	border: 1px solid rgba(111, 209, 242, 0.36);
+	border-radius: 0.65rem;
+	background: linear-gradient(155deg, rgba(30, 69, 92, 0.96), rgba(6, 25, 40, 0.96) 68%);
+	box-shadow: inset 0 1px 0 rgba(192, 239, 255, 0.17), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3), 0 0 0.7rem rgba(75, 181, 226, 0.12);
+}
+
+.welcomeActionCard .sapFAvatarTypeIcon,
+.welcomeMetricCardContent .sapUiIcon,
+.welcomeAchievementCard .sapUiIcon {
+	color: #8ceaff;
+	text-shadow: 0 0 0.6rem rgba(92, 227, 255, 0.6);
+}
+
+.welcomeContinueSection,
+.welcomeRecommendedSection {
+	box-sizing: border-box;
+	padding: 1rem;
+	border: 1px solid rgba(111, 209, 242, 0.27);
+	border-radius: 0.75rem;
+	background: linear-gradient(130deg, rgba(9, 35, 54, 0.88), rgba(5, 19, 32, 0.89));
+	box-shadow: inset 0 1px 0 rgba(177, 229, 255, 0.12);
+}
+
+.welcomeMetricCard {
+	height: 100%;
+}
+
+.welcomeContinueTrack {
+	width: max-content;
+	gap: 1rem;
+	padding: 0.25rem 0;
+}
+
+.welcomeContinueViewport {
+	position: relative;
+	overflow: hidden;
+}
+
+.welcomeContinueViewport::before,
+.welcomeContinueViewport::after {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	z-index: 2;
+	width: 1.5rem;
+	content: "";
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.welcomeContinueViewport.has-left-overflow::before {
+	left: 0;
+	background: linear-gradient(90deg, rgba(9, 35, 54, 0.98), rgba(9, 35, 54, 0));
+	opacity: 1;
+}
+
+.welcomeContinueViewport.has-right-overflow::after {
+	right: 0;
+	background: linear-gradient(270deg, rgba(5, 19, 32, 0.98), rgba(5, 19, 32, 0));
+	opacity: 1;
+}
+
+.welcomeRecommendedViewport {
+	position: relative;
+	overflow: hidden;
+}
+
+.welcomeRecommendedViewport::before,
+.welcomeRecommendedViewport::after {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	z-index: 2;
+	width: 1.5rem;
+	content: "";
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.welcomeRecommendedViewport.has-left-overflow::before {
+	left: 0;
+	background: linear-gradient(90deg, rgba(9, 35, 54, 0.98), rgba(9, 35, 54, 0));
+	opacity: 1;
+}
+
+.welcomeRecommendedViewport.has-right-overflow::after {
+	right: 0;
+	background: linear-gradient(270deg, rgba(5, 19, 32, 0.98), rgba(5, 19, 32, 0));
+	opacity: 1;
+}
+
+.welcomeContinueSection .sapMScrollCont,
+.welcomeContinueSection .sapMScrollContScroll,
+.welcomeRecommendedSection .sapMScrollCont,
+.welcomeRecommendedSection .sapMScrollContScroll {
+	background: transparent;
+}
+
+.welcomeContinueSection .sapMScrollCont,
+.welcomeRecommendedSection .sapMScrollCont {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(117, 231, 255, 0.42) rgba(4, 13, 25, 0.58);
+}
+
+.welcomeContinueSection .sapMScrollCont {
+	scroll-snap-type: x proximity;
+	scroll-behavior: smooth;
+}
+
+.welcomeContinueSection .sapMScrollCont::-webkit-scrollbar,
+.welcomeRecommendedSection .sapMScrollCont::-webkit-scrollbar {
+	display: block;
+	width: 0.45rem;
+	height: 0.45rem;
+}
+
+.welcomeContinueSection .sapMScrollCont::-webkit-scrollbar-track,
+.welcomeRecommendedSection .sapMScrollCont::-webkit-scrollbar-track {
+	background: rgba(4, 13, 25, 0.58);
+	border-radius: 999px;
+}
+
+.welcomeContinueSection .sapMScrollCont::-webkit-scrollbar-thumb,
+.welcomeRecommendedSection .sapMScrollCont::-webkit-scrollbar-thumb {
+	background: rgba(117, 231, 255, 0.42);
+	border: 1px solid rgba(4, 13, 25, 0.58);
+	border-radius: 999px;
+}
+
+.welcomeContinueSection .sapMScrollCont::-webkit-scrollbar-thumb:hover,
+.welcomeRecommendedSection .sapMScrollCont::-webkit-scrollbar-thumb:hover {
+	background: rgba(117, 231, 255, 0.62);
+}
+
+.welcomeContinueCard {
+	height: 13rem;
+	scroll-snap-align: start;
+}
+
+.welcomeContinueSection .sapMPITextLeft {
+	color: #e8fbff !important;
+	font-weight: 600;
+}
+
+.welcomeContinueSection .sapMPITextRight {
+	color: #e8fbff !important;
+	font-weight: 600;
+}
+
+.welcomeActionCard {
+	height: 11rem;
+}
+
+.welcomeActionCardContent,
+.welcomeContinueCardContent {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	padding: 1rem;
+}
+
+.welcomeActionCard,
+.welcomeContinueCard,
+.welcomeQuizCard {
+	box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+	border-radius: var(--sapElement_BorderCornerRadius, 0.5rem);
+}
+
+.welcomeProgressCard,
+.welcomeAchievementCard,
+.welcomePlayersCard {
+	overflow: hidden;
+}
+
+.welcomeMetricValue {
+	font-size: 2rem;
+	line-height: 1.1;
+}
+
+.welcomeProgressSummaryTrack {
+	box-sizing: border-box;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+	min-height: 5.5rem;
+	padding: 0.75rem 1rem;
+}
+
+.welcomeProgressCard {
+	box-sizing: border-box;
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid var(--welcome-border);
+	border-radius: 0.75rem;
+	background: var(--welcome-surface);
+}
+
+.welcomeMetricTile {
+	box-sizing: border-box;
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+	justify-content: center;
+	min-width: 0;
+	min-height: 3.5rem;
+	padding: 0.25rem 1rem;
+}
+
+.welcomeMetricCardContent {
+	min-width: 0;
+	gap: 0.5rem;
+	justify-content: center;
+	align-items: baseline;
+}
+
+.welcomeMetricValue .sapMObjectNumberText {
+	line-height: 1;
+}
+
+.welcomeProgressSummaryTitle {
+	display: block;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 1rem;
+	color: #edfaff;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.welcomeMetricIcon {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 2.25rem;
+	width: 2.25rem;
+	height: 2.25rem;
+	margin-inline-end: 0.65rem;
+	padding: 0.35rem;
+	border-radius: 50%;
+}
+
+.welcomeMetricMastered {
+	color: #90e7ad;
+	background: rgba(144, 231, 173, 0.14);
+}
+
+.welcomeMetricCompleted {
+	color: var(--welcome-cyan);
+	background: rgba(85, 232, 255, 0.14);
+}
+
+.welcomeMetricNeedsPractice {
+	color: #ffdc9b;
+	background: rgba(255, 220, 155, 0.14);
+}
+
+.welcomeMetricLabel {
+	white-space: nowrap;
+	line-height: 1.25;
+	color: #d5edf5;
+}
+
+.welcomeDivider {
+	width: 1px;
+	min-height: 2.75rem;
+	background-color: rgba(119, 221, 245, 0.16);
+}
+
+.welcomeQuizGrid {
+	width: 100%;
+}
+
+.welcomeQuizCard {
+	width: 18rem;
+	height: 14rem;
+	flex: 0 0 18rem;
+}
+
+.welcomeRecommendedTabs {
+	max-width: 24rem;
+}
+
+.welcomeRecommendedTabs .sapMSegBBtnSel .sapMSegBBtnInner {
+	background: #0b9fc6;
+	border-color: var(--welcome-cyan);
+	color: #ffffff;
+}
+
+.welcomeRecommendedTabs .sapMSegBBtn:not(.sapMSegBBtnSel) .sapMSegBBtnInner {
+	background: #e8f1f5;
+	border-color: var(--welcome-border);
+	color: #183143;
+}
+
+.welcomeRecommendedTrack {
+	width: max-content;
+	gap: 1rem;
+	padding: 0.25rem 0.125rem 0.5rem;
+}
+
+.welcomeRecommendedCard {
+	box-sizing: border-box;
+	height: 14rem;
+	border: 1px solid var(--welcome-border);
+	border-radius: var(--sapElement_BorderCornerRadius, 0.5rem);
+	box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.welcomeRecommendedCardContent {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	padding: 0 1rem 1rem;
+}
+
+.welcomeRecommendedMeta {
+	gap: 0.5rem;
+}
+
+.welcomeRecommendedMeta > .sapMHBox {
+	gap: 0.35rem;
+}
+
+.welcomeRecommendedMetaLabel {
+	flex: 0 0 auto;
+	font-size: 0.75rem;
+	color: var(--sapContent_LabelColor);
+}
+
+.welcomeRecommendedAction {
+	width: 100%;
+	margin-top: auto;
+}
+
+.welcomeCardAction {
+	margin-top: auto;
+}
+
+.welcomeInsightsRow {
+	width: 100%;
+	gap: 1rem;
+	align-items: stretch;
+}
+
+.welcomeInsightsPanel {
+	min-width: 0;
+}
+
+@media (max-width: 599px) {
+	.welcomeHero {
+		padding: 1.5rem 1.25rem;
+		background-position: center, right top, center, center, center, center;
+	}
+
+	.welcomeHero .sapMTitle {
+		font-size: 1.75rem;
+	}
+
+	.welcomeContinueSection,
+	.welcomeRecommendedSection {
+		padding: 0.75rem;
+	}
+
+	.welcomeInsightsRow {
+		gap: 0.5rem;
+	}
+
+	.welcomeInsightsPanel .sapMPanelContent {
+		padding: 0.25rem;
+	}
+
+	.welcomeAchievementCard .sapMLIBContent > .sapMHBox {
+		flex-wrap: wrap;
+		margin: 0.375rem !important;
+	}
+
+	.welcomeAchievementCard .sapMLIBContent > .sapMHBox > .sapMHBox {
+		width: 100%;
+		min-width: 0;
+		margin-right: 0 !important;
+	}
+
+	.welcomeAchievementCard .sapMLIBContent .sapMVBox {
+		flex: 1 1 0;
+		min-width: 0;
+		margin-left: 0.375rem !important;
+	}
+
+	.welcomeAchievementCard .sapMTitle {
+		white-space: normal;
+	}
+
+	.welcomePlayersCard .sapMListTblCell {
+		padding-right: 0.25rem;
+		padding-left: 0.25rem;
+	}
+
+	.welcomePlayersCard .sapMText {
+		overflow-wrap: anywhere;
+	}
+
+	.welcomeProgressSummaryTrack {
+		min-height: 4.5rem;
+		padding: 0.5rem 0.25rem;
+	}
+
+	.welcomeProgressSummaryTitle {
+		padding: 0 0.25rem;
+		font-size: 0.8rem;
+	}
+
+	.welcomeMetricTile {
+		padding-inline: 0.25rem;
+	}
+
+	.welcomeDivider {
+		min-height: 2.25rem;
+	}
+
+	.welcomeMetricIcon {
+		flex-basis: 1.75rem;
+		width: 1.75rem;
+		height: 1.75rem;
+		margin-inline-end: 0.35rem;
+		padding: 0.25rem;
+	}
+
+	.welcomeMetricValue {
+		font-size: 1.4rem;
+	}
+
+	.welcomeMetricLabel {
+		font-size: 0.7rem;
+	}
+}

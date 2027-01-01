@@ -1,0 +1,105 @@
+.quizResultsContent {
+	width: min(100% - 2rem, 64rem);
+	margin: 0 auto;
+}
+
+.quizResultsSummary {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.quizResultsQuizTitle {
+	width: 100%;
+	font-size: 1.75rem;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.quizResultsSupportingScore {
+	width: 100%;
+	justify-content: center;
+}
+
+.quizResultsSupportingScore > .sapMFlexItem {
+	min-width: 7rem;
+	padding: 0 1rem;
+	text-align: center;
+}
+
+.quizResultsSupportingScore > .sapMFlexItem + .sapMFlexItem {
+	border-inline-start: 1px solid rgba(205, 232, 240, 0.32);
+}
+
+.quizResultsSupportingScore .sapMObjectNumberText,
+.quizResultsSupportingScore .sapMObjectNumberUnit,
+.quizResultsSupportingScore > .sapMFlexItem > .sapMText:first-child {
+	font-size: 1.25rem;
+}
+
+.quizResultsOutcome {
+	font-weight: 700;
+}
+
+.quizResultsOutcome .sapMObjStatusWrapper {
+	padding: 0.5rem 1.25rem;
+}
+
+.quizResultsOutcome .sapMObjStatusText {
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+.quizResultsStatistics {
+	width: 100%;
+}
+
+.quizResultsStatistics .sapMPanelContent {
+	padding: 0.75rem 0;
+}
+
+.quizResultsStatistics .sapMPanelContent > .sapMFlexBox > .sapMFlexItem {
+	flex: 1 1 0;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 0 1rem;
+	text-align: center;
+}
+
+.quizResultsStatistics .sapMText {
+	overflow-wrap: anywhere;
+}
+
+.quizResultsStatistics .sapMPanelContent > .sapMFlexBox > .sapMFlexItem + .sapMFlexItem {
+	border-inline-start: 1px solid rgba(205, 232, 240, 0.32);
+}
+
+.quizResultsQuestions {
+	width: 100%;
+}
+
+.quizResultQuestion {
+	gap: 0.5rem;
+	padding: 1rem;
+}
+
+.quizResultQuestionTitle {
+	width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.quizResultQuestionStatus,
+.quizResultAnswer {
+	align-self: flex-start;
+}
+
+@media (max-width: 599px) {
+	.quizResultsSupportingScore > .sapMFlexItem {
+		min-width: 0;
+		padding: 0 0.5rem;
+	}
+
+	.quizResultsStatistics .sapMPanelContent > .sapMFlexBox > .sapMFlexItem {
+		padding: 0 0.25rem;
+	}
+}

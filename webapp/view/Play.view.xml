@@ -1,0 +1,192 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.Play"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+
+	<Page
+		title="{session>/quiz/Description}"
+		showNavButton="true"
+		navButtonPress=".onStopQuiz"
+		busy="{session>/busy}"
+		busyIndicatorDelay="0"
+		class="quizAppPage quizPlayPage">
+		<headerContent>
+			<ObjectStatus
+				id="timerStatus"
+				text="{= ${i18n>timeRemaining} + ': ' + ${session>/timerText} }"
+				state="Warning"
+				visible="{= ${session>/mode} === 'exam' }" />
+		</headerContent>
+		<subHeader>
+			<Toolbar>
+				<ProgressIndicator
+					id="questionProgress"
+					percentValue="{session>/progressPercent}"
+					displayValue="{session>/progressText}"
+					showValue="true"
+					width="100%" />
+			</Toolbar>
+		</subHeader>
+		<content>
+			<VBox class="quizPlayContent">
+				<VBox class="quizQuestionAnswerColumn">
+					<Text
+						text="{session>/currentQuestion/PartDescription}"
+						visible="{= ${session>/selectedPartIds}.length > 0 }"
+						class="quizPartDescription" />
+					<Text
+						id="questionText"
+						text="{session>/currentQuestion/Question}"
+						wrapping="true"
+						class="quizQuestionText" />
+					<MessageStrip
+						id="answerFeedback"
+						text="{i18n>correctFeedback}"
+						type="Success"
+						showIcon="true"
+						visible="{session>/successFeedbackVisible}" />
+					<MessageStrip
+						id="incorrectAnswerFeedback"
+						text="{i18n>incorrectFeedback}"
+						type="Error"
+						showIcon="true"
+						visible="{= ${session>/mode} === 'learning' &amp;&amp; ${session>/currentQuestion/feedback} === 'incorrect' }" />
+					<RadioButtonGroup
+						id="singleChoiceAnswer"
+						visible="{= ${session>/currentQuestion/answerType} === 'singleChoice' }"
+						enabled="{= !${session>/currentQuestion/feedback} }"
+						buttons="{session>/currentQuestion/variants}"
+						selectedIndex="{session>/currentQuestion/selectedVariantIndex}"
+						select=".onSingleAnswerSelected">
+						<buttons>
+							<RadioButton text="{session>Variant}" />
+						</buttons>
+					</RadioButtonGroup>
+					<List
+						id="multipleChoiceAnswers"
+						visible="{= ${session>/currentQuestion/answerType} === 'multipleChoice' }"
+						items="{session>/currentQuestion/variants}"
+						noDataText="{i18n>noAnswers}">
+						<CustomListItem>
+							<CheckBox
+								text="{session>Variant}"
+								selected="{session>selected}"
+								enabled="{= !${session>/currentQuestion/feedback} }"
+								select=".onAnswerSelected"
+								width="100%" />
+						</CustomListItem>
+					</List>
+					<Label
+						text="{i18n>yourAnswer}"
+						labelFor="textAnswerInput"
+						visible="{= ${session>/currentQuestion/answerType} === 'text' }" />
+					<Input
+						id="textAnswerInput"
+						visible="{= ${session>/currentQuestion/answerType} === 'text' }"
+						enabled="{= !${session>/currentQuestion/feedback} }"
+						value="{session>/currentQuestion/textAnswer}"
+						placeholder="{i18n>textAnswerPlaceholder}"
+						liveChange=".onTextAnswerChanged" />
+					<Panel
+						id="answerExplanationPanel"
+						headerText="{i18n>explanation}"
+						visible="{= ${session>/mode} === 'learning' &amp;&amp; ${session>/currentQuestion/feedback} === 'incorrect' &amp;&amp; !!${session>/currentQuestion/Explanation} }"
+						expandable="false"
+						class="sapUiSmallMarginTop">
+						<content>
+							<Text text="{session>/currentQuestion/Explanation}" />
+						</content>
+					</Panel>
+				</VBox>
+				<HBox
+					justifyContent="Center"
+					class="sapUiMediumMarginTop">
+					<Button
+						id="evaluateAnswerButton"
+						text="{i18n>evaluateAnswer}"
+						type="Emphasized"
+						enabled="{session>/currentQuestion/hasAnswer}"
+						visible="{= ${session>/mode} === 'learning' &amp;&amp; !${session>/currentQuestion/feedback} }"
+						press=".onEvaluateAnswer" />
+					<Button
+						id="continueAnswerButton"
+						text="{i18n>continueAnswer}"
+						type="Emphasized"
+						visible="{= ${session>/mode} === 'learning' &amp;&amp; ${session>/currentQuestion/feedback} === 'incorrect' }"
+						press=".onContinueAfterIncorrectAnswer" />
+					<Button
+						id="submitQuizButton"
+						text="{i18n>submitQuiz}"
+						type="Emphasized"
+						visible="{= ${session>/mode} === 'exam' }"
+						press=".onSubmitQuiz" />
+				</HBox>
+			</VBox>
+		</content>
+		<footer>
+			<Bar>
+				<contentLeft>
+					<Button
+						id="previousQuestionButton"
+						text="{i18n>previous}"
+						enabled="{= ${session>/currentQuestionIndex} > 0 &amp;&amp; !${session>/successFeedbackVisible} }"
+						press=".onPreviousQuestion" />
+				</contentLeft>
+				<contentRight>
+					<Button
+						id="nextQuestionButton"
+						text="{i18n>next}"
+						enabled="{= !${session>/successFeedbackVisible} }"
+						visible="{= ${session>/mode} === 'learning' || ${session>/currentQuestionIndex} &lt; ${session>/questions}.length - 1 }"
+						press=".onNextQuestion" />
+				</contentRight>
+			</Bar>
+		</footer>
+		<dependents>
+			<Dialog
+				id="examAbandonDialog"
+				class="quizDialogTheme"
+				title="{i18n>confirmAbandonmentTitle}">
+				<content>
+					<Text
+						text="{i18n>confirmAbandonmentMessage}"
+						class="sapUiSmallMargin" />
+				</content>
+				<beginButton>
+					<Button
+						id="examAbandonConfirmButton"
+						text="{i18n>abandon}"
+						press=".onConfirmAbandonExam" />
+				</beginButton>
+				<endButton>
+					<Button
+						text="{i18n>cancel}"
+						press=".onCancelAbandonExam" />
+				</endButton>
+			</Dialog>
+			<Dialog
+				id="examSubmitDialog"
+				class="quizDialogTheme"
+				title="{i18n>confirmSubmissionTitle}">
+				<content>
+					<Text
+						text="{i18n>confirmSubmissionMessage}"
+						class="sapUiSmallMargin" />
+				</content>
+				<beginButton>
+					<Button
+						id="examSubmitConfirmButton"
+						text="{i18n>submitConfirm}"
+						type="Emphasized"
+						press=".onConfirmSubmitQuiz" />
+				</beginButton>
+				<endButton>
+					<Button
+						text="{i18n>cancel}"
+						press=".onCancelSubmitQuiz" />
+				</endButton>
+			</Dialog>
+		</dependents>
+	</Page>
+</mvc:View>

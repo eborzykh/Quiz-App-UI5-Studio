@@ -1,0 +1,17 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.App"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+
+	<VBox height="100%">
+		<MessageStrip
+			text="{= ${i18n>demoModeIndicator} + ' ' + ${i18n>demoUnavailableActionsMessage} }"
+			type="Information"
+			showIcon="true"
+			showCloseButton="false"
+			visible="{runtime>/isDemoMode}" />
+		<App id="app" />
+	</VBox>
+
+</mvc:View>

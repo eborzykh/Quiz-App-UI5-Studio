@@ -1,0 +1,42 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.NoBackend"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core">
+	<Page
+		title="{= ${runtime>/isDemoMode} ? ${i18n>demoDataUnavailableTitle} : ${i18n>noBackendTitle} }"
+		class="quizAppPage noBackendUnavailablePage">
+		<content>
+			<VBox
+				alignItems="Start"
+				justifyContent="Start"
+				class="noBackendPage sapUiResponsiveContentPadding">
+				<VBox class="noBackendStatusPanel">
+					<HBox alignItems="Start" class="noBackendStatusHeading">
+						<core:Icon
+							src="sap-icon://disconnected"
+							size="1.5rem"
+							class="sapUiSmallMarginEnd" />
+						<Title
+							text="{= ${runtime>/isDemoMode} ? ${i18n>demoDataUnavailableMessage} : ${i18n>noBackendMessage} }"
+							level="H2"
+							textAlign="Begin"
+							wrapping="true" />
+					</HBox>
+					<MessageStrip
+						text="{runtime>/startupError}"
+						type="Error"
+						showIcon="true"
+						visible="{= ${runtime>/isDemoMode} &amp;&amp; !!${runtime>/startupError} }"
+						class="sapUiSmallMarginTop" />
+					<Button
+						text="{= ${runtime>/isDemoMode} ? ${i18n>retryDemoData} : ${i18n>retryBackend} }"
+						type="Emphasized"
+						press=".onRetry"
+						class="sapUiSmallMarginTop" />
+				</VBox>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

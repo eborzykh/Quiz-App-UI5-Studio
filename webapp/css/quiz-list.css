@@ -1,0 +1,110 @@
+.quizSpecCard {
+	box-sizing: border-box;
+	height: 100%;
+	min-width: 0;
+	gap: 0.75rem;
+	padding: 0.875rem;
+	overflow: visible;
+	background: var(--sapTile_Background, var(--sapGroup_ContentBackground));
+	border: 1px solid var(--sapTile_BorderColor, var(--sapList_BorderColor));
+	border-radius: var(--sapElement_BorderCornerRadius, 0.5rem);
+	box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.08);
+}
+
+.quizSpecCardTitle {
+	width: 100%;
+	font-weight: 700;
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+	overflow-wrap: anywhere;
+}
+
+.quizSpecCardStatus {
+	align-self: flex-start;
+}
+
+.quizSpecCardProgress {
+	gap: 0.75rem;
+	min-height: 4rem;
+}
+
+.quizSpecCardProgressText,
+.quizSpecCardDetails {
+	min-width: 0;
+}
+
+.quizSpecCardProgressText {
+	gap: 0.125rem;
+}
+
+.quizSpecCardRadialProgressTrack {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	position: relative;
+	box-sizing: border-box;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 50%;
+	background: conic-gradient(
+		var(--sapBrandColor, #0a6ed1) var(--quiz-progress),
+		var(--sapNeutralBackground, var(--sapGroup_ContentBorderColor, #89919a)) 0
+	);
+}
+
+.quizSpecCardRadialProgressTrack::after {
+	position: absolute;
+	inset: 0.3rem;
+	content: "";
+	border-radius: 50%;
+	background: var(--sapTile_Background, var(--sapGroup_ContentBackground));
+	box-shadow: inset 0 0 0 1px var(--sapContent_ForegroundBorderColor, transparent);
+}
+
+.quizSpecCardRadialProgressValue {
+	position: relative;
+	z-index: 1;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--sapTextColor, #fff);
+}
+
+.quizSpecCardDetails {
+	gap: 0.25rem;
+}
+
+.quizSpecCardDetail {
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.quizSpecCardLabel {
+	color: var(--sapContent_LabelColor);
+	font-size: 0.75rem;
+}
+
+.quizSpecCardValue {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.quizSpecCardAction {
+	margin-top: auto;
+	flex: 0 0 auto;
+}
+
+@media (max-width: 599px) {
+	.quizSpecCard {
+		padding: 0.75rem;
+	}
+
+	.quizSpecCardLabel,
+	.quizSpecCardValue {
+		font-size: 0.65rem;
+	}
+}

@@ -1,0 +1,270 @@
+.quizAppPage {
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.62), rgba(3, 13, 23, 0.66)),
+		url("../images/welcome-background-generated.png") center bottom / cover no-repeat,
+		radial-gradient(circle at 14% 12%, rgba(200, 239, 255, 0.8) 0 1px, transparent 2px),
+		radial-gradient(circle at 70% 25%, rgba(184, 232, 255, 0.55) 0 1px, transparent 2px),
+		radial-gradient(circle at 84% 8%, rgba(30, 104, 151, 0.4), transparent 30rem),
+		radial-gradient(ellipse at 50% 100%, rgba(156, 83, 42, 0.24), transparent 55%),
+		linear-gradient(145deg, #040d19, #0b1c2c 55%, #06111f);
+	background-size: auto, cover, 13rem 17rem, 19rem 23rem, auto, auto, auto;
+}
+
+.quizAppPage .sapMPageBgStandard,
+.quizAppPage .sapMPageScroll {
+	background: transparent;
+}
+
+.quizAppPage.quizListPage {
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.68), rgba(3, 13, 23, 0.78)),
+		url("../images/list-background.svg") center / cover no-repeat;
+}
+
+.quizAppPage.quizDetailsPage {
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.72), rgba(3, 13, 23, 0.8)),
+		url("../images/details-background.svg?v=2") center top / cover no-repeat;
+}
+
+.quizAppPage.quizPlayPage {
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.76), rgba(3, 13, 23, 0.84)),
+		url("../images/play-background.png") center / cover no-repeat;
+}
+
+.quizAppPage.quizResultsPage {
+	background:
+		linear-gradient(rgba(3, 13, 23, 0.66), rgba(3, 13, 23, 0.76)),
+		url("../images/result-background.svg") center / cover no-repeat;
+}
+
+.quizAppPage .sapMPageHeader,
+.quizAppPage .sapMPageHeader .sapMBar,
+.quizAppPage .sapMPageSubHeader,
+.quizAppPage .sapMPageSubHeader .sapMTB,
+.quizAppPage .sapMPageFooter,
+.quizAppPage .sapMPageFooter .sapMBar,
+.quizAppPage .sapMPageFooter .sapMTB {
+	background: #061521 !important;
+	border-color: rgba(211, 166, 112, 0.42);
+}
+
+.quizAppPage .sapMPageHeader .sapMTitle,
+.quizAppPage .sapMPageHeader .sapMBtnIcon,
+.quizAppPage .sapMPageHeader .sapMBtnContent,
+.quizAppPage .sapMPageFooter .sapMBtnContent {
+	color: #edfaff;
+}
+
+.quizAppPage .quizSpecCard,
+.quizAppPage .quizDetailsHeader,
+.quizAppPage .sapMPanel,
+.quizAppPage .sapFCard,
+.quizAppPage .quizQuestionAnswerColumn,
+.quizAppPage .quizResultsSummary,
+.quizAppPage .quizResultsQuestions .sapMLIB {
+	box-sizing: border-box;
+	border: 1px solid rgba(111, 209, 242, 0.36);
+	border-radius: 0.65rem;
+	background: linear-gradient(155deg, rgba(30, 69, 92, 0.96), rgba(6, 25, 40, 0.96) 68%);
+	box-shadow: inset 0 1px 0 rgba(192, 239, 255, 0.17), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3), 0 0 0.7rem rgba(75, 181, 226, 0.12);
+}
+
+.quizAppPage .quizDetailsHeader {
+	border-inline-start: 0.25rem solid #75e7ff;
+}
+
+.quizAppPage .quizQuestionAnswerColumn,
+.quizAppPage .quizResultsSummary {
+	padding: 1.25rem;
+}
+
+.quizAppPage .quizResultsQuestions .sapMLIB {
+	margin-top: 0.75rem;
+}
+
+.quizAppPage .quizResultsSummary > .sapMFlexItem:first-child {
+	width: 100%;
+	min-width: 0;
+}
+
+.quizAppPage .quizResultsSummary .sapMOH {
+	box-sizing: border-box;
+	padding: 1rem;
+}
+
+.quizAppPage .quizResultsSummary .sapMOHTopRow {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.quizAppPage .quizResultsSummary .sapMOHTitleDiv,
+.quizAppPage .quizResultsSummary .sapMOHNumberDiv {
+	float: none;
+	width: 100%;
+	text-align: center;
+}
+
+.quizAppPage .quizResultsSummary .sapMOHTitle .sapMText {
+	color: #edfaff !important;
+}
+
+.quizAppPage .quizResultsSummary .sapMOHNumberDiv .sapMObjectNumber {
+	text-align: center !important;
+}
+
+.quizAppPage .sapMPanelHdr {
+	color: #effcff;
+	background: #102c40 !important;
+	border-bottom-color: rgba(111, 209, 242, 0.36);
+}
+
+.quizAppPage .sapMPanelContent,
+.quizAppPage .sapFCardContent,
+.quizAppPage .sapMList,
+.quizAppPage .sapMListUl,
+.quizAppPage .quizDetailsParts .sapMLIB,
+.quizAppPage .quizQuestionAnswerColumn .sapMLIB {
+	background: transparent;
+}
+
+.quizAppPage .sapMText,
+.quizAppPage .sapMTitle,
+.quizAppPage .sapMLabel,
+.quizAppPage .sapMLabelTextWrapper,
+.quizAppPage .sapMCbLabel,
+.quizAppPage .sapMRbBLabel,
+.quizAppPage .sapMObjectNumber,
+.quizAppPage .sapMOHIntro {
+	color: #e2f2f7;
+}
+
+.quizAppPage .sapMMsgStrip .sapMText {
+	color: var(--sapTextColor);
+}
+
+.quizAppPage .sapMRb .sapMLabelTextWrapper,
+.quizAppPage .sapMCb .sapMLabelTextWrapper {
+	color: #e2f2f7 !important;
+}
+
+.quizAppPage .quizSpecCardLabel,
+.quizAppPage .quizDetailsAboutRow .sapMText,
+.quizAppPage .quizPartDescription {
+	color: #b7d1dc;
+}
+
+.quizAppPage .quizDetailsPositive {
+	color: #90e7ad;
+}
+
+.quizAppPage .quizDetailsImproved {
+	color: #90e7ad;
+}
+
+.quizAppPage .quizDetailsNegative {
+	color: #ffb4a9;
+}
+
+.quizAppPage .sapMObjStatusSuccess:not(.sapMObjStatusInverted) .sapMObjStatusText,
+.quizAppPage .sapMObjStatusSuccess:not(.sapMObjStatusInverted) .sapUiIcon,
+.quizAppPage .sapMObjectNumberStatusSuccess {
+	color: #90e7ad;
+}
+
+.quizAppPage .sapMObjStatusError:not(.sapMObjStatusInverted) .sapMObjStatusText,
+.quizAppPage .sapMObjStatusError:not(.sapMObjStatusInverted) .sapUiIcon,
+.quizAppPage .sapMObjectNumberStatusError {
+	color: #ffb4a9;
+}
+
+.quizAppPage .sapMObjStatusWarning:not(.sapMObjStatusInverted) .sapMObjStatusText,
+.quizAppPage .sapMObjStatusWarning:not(.sapMObjStatusInverted) .sapUiIcon {
+	color: #ffdc9b;
+}
+
+.quizAppPage .sapMBtn:not(.sapMBtnDisabled) .sapMBtnInner.sapMBtnEmphasized {
+	border-color: #75e7ff;
+	border-radius: 1rem;
+	background: linear-gradient(180deg, #126182, #063852);
+	color: #ffffff;
+	box-shadow: inset 0 0 0.4rem rgba(85, 232, 255, 0.4), 0 0 0.6rem rgba(85, 232, 255, 0.3);
+}
+
+.quizAppPage .sapMPI {
+	border-color: rgba(119, 221, 245, 0.3);
+	background: rgba(119, 221, 245, 0.14);
+}
+
+.quizAppPage .sapMPIBar {
+	background: linear-gradient(90deg, #28c9e7, #7beeff);
+}
+
+.quizAppPage .sapMPIText {
+	color: #e8fbff;
+}
+
+.quizAppPage .quizDetailsCloneCardIcon,
+.quizAppPage .noBackendPage > .sapUiIcon {
+	color: #8ceaff;
+}
+
+.noBackendUnavailablePage .noBackendPage {
+	box-sizing: border-box;
+	min-height: calc(100vh - 3rem);
+	padding: calc(50vh - 2.5rem) 2rem 2rem 10vw;
+	color: #f2f8fb;
+	background:
+		linear-gradient(90deg, rgba(2, 9, 16, 0.88), rgba(2, 9, 16, 0.66) 42%, rgba(2, 9, 16, 0.12)),
+		linear-gradient(rgba(2, 9, 16, 0.1), rgba(2, 9, 16, 0.28)),
+		url("../images/backend-unavailable-background.png") 54% center / cover no-repeat;
+}
+
+.noBackendStatusPanel {
+	box-sizing: border-box;
+	width: min(100%, 34rem);
+	padding: 1.5rem 1.75rem;
+	border: 1px solid rgba(156, 216, 240, 0.3);
+	border-radius: 0.75rem;
+	background: rgba(3, 13, 23, 0.76);
+	box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(210, 240, 250, 0.08);
+	backdrop-filter: blur(0.35rem);
+}
+
+.noBackendStatusHeading {
+	gap: 0.5rem;
+}
+
+.noBackendStatusHeading .sapMTitle {
+	color: #f2f8fb;
+	text-shadow: 0 0.15rem 0.8rem rgba(0, 0, 0, 0.8);
+}
+
+.noBackendStatusHeading .sapUiIcon {
+	flex: 0 0 auto;
+	margin-top: 0.25rem;
+	color: #8ceaff;
+	filter: drop-shadow(0 0 0.75rem rgba(83, 207, 244, 0.7));
+}
+
+@media (max-width: 599px) {
+	.quizAppPage .quizQuestionAnswerColumn,
+	.quizAppPage .quizResultsSummary {
+		padding: 1rem;
+	}
+
+	.noBackendUnavailablePage .noBackendPage {
+		min-height: calc(100vh - 3rem);
+		padding: calc(50vh - 2.5rem) 1rem 2rem 10vw;
+		background:
+			linear-gradient(90deg, rgba(2, 9, 16, 0.84), rgba(2, 9, 16, 0.68)),
+			url("../images/backend-unavailable-background.png") 73% center / cover no-repeat;
+	}
+
+	.noBackendStatusPanel {
+		width: 100%;
+		padding: 1.25rem;
+	}
+}

@@ -1,0 +1,124 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.Results"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+
+	<Page
+		id="resultsPage"
+		title="{i18n>resultsTitle}"
+		showNavButton="true"
+		navButtonPress=".onBackToDetails"
+		class="quizAppPage quizResultsPage">
+		<content>
+			<VBox class="quizResultsContent">
+				<VBox alignItems="Center" class="quizResultsSummary sapUiMediumMarginTop sapUiMediumMarginBottom">
+					<Title
+						text="{results>/quiz/Description}"
+						level="H1"
+						wrapping="true"
+						class="quizResultsQuizTitle" />
+					<ObjectStatus
+						id="resultsOutcome"
+						text="{= ${results>/passed} ? ${i18n>passed} : ${i18n>failed} }"
+						state="{= ${results>/passed} ? 'Success' : 'Error' }"
+						inverted="true"
+						class="quizResultsOutcome sapUiMediumMarginTop" />
+					<HBox
+						justifyContent="Center"
+						class="quizResultsSupportingScore sapUiSmallMarginTop">
+						<VBox alignItems="Center">
+							<ObjectNumber
+								number="{results>/scorePercent}"
+								unit="%"
+								state="{= ${results>/passed} ? 'Success' : 'Error' }" />
+							<Text text="{i18n>resultsSummary}" />
+						</VBox>
+						<VBox alignItems="Center">
+							<Text text="{= ${results>/correctCount} + ' / ' + ${results>/totalCount} }" />
+							<Text text="{i18n>resultsCorrectOfTotal}" />
+						</VBox>
+						<VBox alignItems="Center">
+							<ObjectNumber number="{results>/passingScore}" unit="%" />
+							<Text text="{i18n>resultsPassingScore}" />
+						</VBox>
+					</HBox>
+				</VBox>
+				<Panel
+					class="quizResultsStatistics">
+					<content>
+						<HBox>
+							<VBox alignItems="Center">
+								<ObjectNumber number="{results>/correctCount}" emphasized="true" />
+								<Text text="{i18n>resultsCorrectAnswers}" textAlign="Center" />
+							</VBox>
+							<VBox alignItems="Center">
+								<ObjectNumber number="{results>/incorrectCount}" emphasized="true" />
+								<Text text="{i18n>resultsIncorrectAnswers}" textAlign="Center" />
+							</VBox>
+							<VBox alignItems="Center">
+								<ObjectNumber number="{results>/unansweredCount}" emphasized="true" />
+								<Text text="{i18n>unansweredAnswers}" textAlign="Center" />
+							</VBox>
+							<VBox alignItems="Center">
+								<ObjectNumber number="{results>/totalCount}" emphasized="true" />
+								<Text text="{i18n>totalQuestions}" textAlign="Center" />
+							</VBox>
+						</HBox>
+					</content>
+				</Panel>
+				<List
+					items="{results>/questions}"
+					noDataText="{i18n>noResults}"
+					class="quizResultsQuestions">
+					<CustomListItem>
+						<VBox class="quizResultQuestion">
+							<ObjectStatus
+								text="{= ${results>isCorrect} ? ${i18n>correct} : ${results>answered} ? ${i18n>incorrect} : ${i18n>notAnswered} }"
+								state="{= ${results>isCorrect} ? 'Success' : ${results>answered} ? 'Error' : 'Warning' }"
+								class="quizResultQuestionStatus" />
+							<Title
+								text="{results>Question}"
+								level="H4"
+								wrapping="true"
+								class="quizResultQuestionTitle" />
+							<Label
+								text="{i18n>yourAnswer}"
+								visible="{results>answered}" />
+							<ObjectStatus
+								text="{results>selectedAnswerText}"
+								state="{= ${results>isCorrect} ? 'Success' : ${results>answered} ? 'Error' : 'Warning' }"
+								class="quizResultAnswer"
+								visible="{results>answered}" />
+							<Label
+								text="{i18n>correctAnswer}"
+								visible="{= ${results>answered} &amp;&amp; !${results>isCorrect} }" />
+							<ObjectStatus
+								text="{results>correctAnswerText}"
+								state="Success"
+								class="quizResultAnswer"
+								visible="{= ${results>answered} &amp;&amp; !${results>isCorrect} }" />
+							<Label
+								text="{i18n>explanation}"
+								visible="{= !!${results>Explanation} }" />
+							<Text
+								text="{results>Explanation}"
+								wrapping="true"
+								visible="{= !!${results>Explanation} }" />
+						</VBox>
+					</CustomListItem>
+				</List>
+			</VBox>
+		</content>
+		<footer>
+			<Toolbar>
+				<ToolbarSpacer />
+				<Button
+					text="{i18n>returnToQuizDetails}"
+					type="Emphasized"
+					press=".onBackToDetails" />
+				<ToolbarSpacer />
+			</Toolbar>
+		</footer>
+	</Page>
+</mvc:View>

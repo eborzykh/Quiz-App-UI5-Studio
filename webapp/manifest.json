@@ -1,0 +1,176 @@
+{
+	"_version": "2.0.0",
+
+	"sap.app": {
+		"id": "io.github.eborzykh.quizstudio",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "${version}"
+		},
+		"dataSources": {
+			"quizService": {
+				"uri": "/sap/opu/odata/sap/ZNEPT_QZ_UI_QUIZ_M_O2/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"usageService": {
+				"uri": "/sap/opu/odata/sap/ZNEPT_QZ_UI_USAGE_O2/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			}
+		},
+		"sourceTemplate": {
+			"id": "@ui5/mcp-server:ts",
+			"version": "0.3.3"
+		}
+	},
+
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "io.github.eborzykh.quizstudio.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+
+		"dependencies": {
+			"minUI5Version": "1.154.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {},
+				"sap.f": {}
+			}
+		},
+
+		"resources": {
+			"css": [
+				{
+					"uri": "css/quiz-dialogs.css"
+				},
+				{
+					"uri": "css/quiz-play.css"
+				},
+				{
+					"uri": "css/quiz-list.css"
+				},
+				{
+					"uri": "css/welcome-page.css"
+				},
+				{
+					"uri": "css/quiz-details.css"
+				},
+				{
+					"uri": "css/quiz-results.css"
+				},
+				{
+					"uri": "css/quiz-theme.css"
+				}
+			]
+		},
+
+		"flexEnabled": false,
+
+		"handleValidation": true,
+
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "io.github.eborzykh.quizstudio.i18n.i18n",
+					"async": true
+				}
+			}
+		},
+
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"type": "View",
+				"viewType": "XML",
+				"path": "io.github.eborzykh.quizstudio.view",
+				"controlId": "app",
+				"controlAggregation": "pages"
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "welcome",
+					"target": "welcome"
+				},
+				{
+					"pattern": "no-backend",
+					"name": "noBackend",
+					"target": "noBackend"
+				},
+				{
+					"pattern": "quizzes",
+					"name": "main",
+					"target": "main"
+				},
+				{
+					"pattern": "details/{testId}",
+					"name": "details",
+					"target": "details"
+				},
+				{
+					"pattern": "play/{testId}/{mode}/{questionCount}/{timeLimitMinutes}/{partIds}",
+					"name": "play",
+					"target": "play"
+				},
+				{
+					"pattern": "results",
+					"name": "results",
+					"target": "results"
+				}
+			],
+			"targets": {
+				"welcome": {
+					"id": "welcome",
+					"name": "Welcome"
+				},
+				"noBackend": {
+					"id": "noBackend",
+					"name": "NoBackend"
+				},
+				"main": {
+					"id": "main",
+					"name": "Main"
+				},
+				"details": {
+					"id": "details",
+					"name": "Details"
+				},
+				"play": {
+					"id": "play",
+					"name": "Play"
+				},
+				"results": {
+					"id": "results",
+					"name": "Results"
+				}
+			}
+		}
+	}
+}

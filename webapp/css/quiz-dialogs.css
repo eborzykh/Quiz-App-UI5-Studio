@@ -1,0 +1,69 @@
+.quizDialogTheme.sapMDialog {
+	border: 1px solid rgba(111, 209, 242, 0.36);
+	background: linear-gradient(155deg, #1e455c, #061928 68%);
+	box-shadow: inset 0 1px 0 rgba(192, 239, 255, 0.17), 0 0.4rem 1.2rem rgba(0, 0, 0, 0.3), 0 0 0.7rem rgba(75, 181, 226, 0.12);
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogTitleGroup .sapMBar,
+.quizDialogTheme.sapMDialog .sapMDialogFooter .sapMTB {
+	background: #061521;
+	border-color: rgba(211, 166, 112, 0.42);
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogSection,
+.quizDialogTheme.sapMDialog .sapUiFormBackgrTranslucent {
+	background: transparent;
+}
+
+.quizDialogTheme.sapMDialog > .sapMDialogHeader .sapMDialogTitleGroup .sapMTitle,
+.quizDialogTheme.sapMDialog .sapMDialogSection .sapMText,
+.quizDialogTheme.sapMDialog .sapMDialogSection .sapMLabelTextWrapper,
+.quizDialogTheme.sapMDialog .sapMDialogSection .sapMLabelColonAndRequired {
+	color: #e2f2f7;
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogSection .sapMLabelRequired .sapMLabelColonAndRequired::after {
+	color: #ffb4a9;
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogSection .sapMMsgStrip .sapMText {
+	color: var(--sapTextColor);
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogFooter .sapMBtn:not(.sapMBtnDisabled) .sapMBtnInner.sapMBtnEmphasized {
+	border-color: #75e7ff;
+	border-radius: 1rem;
+	background: linear-gradient(180deg, #126182, #063852);
+	color: #ffffff;
+	box-shadow: inset 0 0 0.4rem rgba(85, 232, 255, 0.4), 0 0 0.6rem rgba(85, 232, 255, 0.3);
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogFooter .sapMBtn:not(.sapMBtnDisabled) .sapMBtnInner.sapMBtnDefault {
+	color: #edfaff;
+}
+
+.quizDialogTheme.sapMDialog .sapMDialogFooter .sapMBtn:not(.sapMBtnDisabled):hover .sapMBtnInner.sapMBtnDefault {
+	background: #173a50;
+}
+
+.quizActionDialog.sapMDialog > .sapMDialogSection > .sapMDialogScroll > .sapMDialogScrollCont {
+	box-sizing: border-box;
+	padding: 1.5rem;
+}
+
+.quizActionDialog .sapUiFormCLContainer {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.quizActionDialog .sapUiFormCLContainer .sapUiFormElementLbl,
+.quizActionDialog .sapUiFormCLContainer .sapUiFormCLCells {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+@media (max-width: 599px) {
+	.quizActionDialog.sapMDialog > .sapMDialogSection > .sapMDialogScroll > .sapMDialogScrollCont {
+		padding: 1rem;
+	}
+}

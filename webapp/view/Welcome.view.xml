@@ -1,0 +1,394 @@
+<mvc:View
+	controllerName="io.github.eborzykh.quizstudio.controller.Welcome"
+	displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:card="sap.f.cards"
+	xmlns:core="sap.ui.core"
+	core:require="{
+		DateTime: 'sap/ui/model/odata/type/DateTime'
+	}">
+	<Page
+		title="{i18n>welcomeTitle}"
+		showHeader="false"
+		busy="{welcome>/busy}"
+		busyIndicatorDelay="0"
+		class="welcomePage sapUiResponsiveContentPadding">
+		<content>
+			<VBox class="welcomePageContent sapUiResponsiveContentPadding">
+				<VBox class="welcomeHero sapUiMediumMarginBottom">
+					<Text text="{i18n>welcomeEyebrow}" class="welcomeHeroEyebrow" />
+					<Title id="welcomeHeading" text="{i18n>welcomeHeading}" level="H1" />
+					<Text text="{i18n>welcomeSupportingText}" class="sapUiSmallMarginTop" />
+				</VBox>
+
+				<Title text="{i18n>quickActions}" level="H2" class="sapUiSmallMarginBottom" />
+				<f:GridContainer class="welcomeActionGrid sapUiMediumMarginBottom">
+					<f:layout>
+						<f:GridContainerSettings rowSize="11rem" columnSize="18rem" gap="1rem" />
+					</f:layout>
+					<f:layoutXS>
+						<f:GridContainerSettings rowSize="11rem" columnSize="15rem" gap="1rem" />
+					</f:layoutXS>
+					<f:layoutS>
+						<f:GridContainerSettings rowSize="11rem" columnSize="15rem" gap="1rem" />
+					</f:layoutS>
+					<f:items>
+						<f:Card class="welcomeActionCard" width="100%">
+							<f:header>
+								<card:Header
+									iconSrc="sap-icon://list"
+									title="{i18n>browseQuizzes}"
+									subtitle="{i18n>browseQuizzesDescription}" />
+							</f:header>
+							<f:content>
+								<VBox justifyContent="End" class="welcomeActionCardContent">
+									<Button
+										text="{i18n>browseQuizzesAction}"
+										type="Emphasized"
+										press=".onOpenQuizList" />
+								</VBox>
+							</f:content>
+						</f:Card>
+						<f:Card class="welcomeActionCard" width="100%">
+							<f:header>
+								<card:Header
+									iconSrc="sap-icon://create"
+									title="{i18n>createQuizWithAI}"
+									subtitle="{i18n>createWithAIWelcomeDescription}" />
+							</f:header>
+							<f:content>
+								<VBox justifyContent="End" class="welcomeActionCardContent">
+									<Button
+										text="{i18n>createWithAIAction}"
+										type="Emphasized"
+										enabled="{= !${aiCreate>/busy} }"
+										press=".onOpenAICreateDialog" />
+								</VBox>
+							</f:content>
+						</f:Card>
+						<f:Card class="welcomeActionCard" width="100%">
+							<f:header>
+								<card:Header
+									iconSrc="sap-icon://database"
+									title="{i18n>createQuizWithTrivia}"
+									subtitle="{i18n>createWithTriviaWelcomeDescription}" />
+							</f:header>
+							<f:content>
+								<VBox justifyContent="End" class="welcomeActionCardContent">
+									<Button
+										text="{i18n>createWithTriviaAction}"
+										type="Emphasized"
+										enabled="{= !${trivia>/busy} }"
+										press=".onOpenTriviaDialog" />
+								</VBox>
+							</f:content>
+						</f:Card>
+					</f:items>
+				</f:GridContainer>
+
+				<VBox
+					visible="{= ${welcome>/notCompletedQuizzes}.length > 0 }"
+					class="welcomeContinueSection sapUiMediumMarginBottom">
+					<Title text="{i18n>continueLearning}" level="H2" class="sapUiSmallMarginBottom" />
+					<VBox class="welcomeContinueViewport">
+						<ScrollContainer
+							id="continueLearningScroll"
+							horizontal="true"
+							vertical="false"
+							width="100%"
+							height="14rem"
+							class="sapUiSmallMarginBottom">
+							<content>
+								<HBox
+									items="{welcome>/notCompletedQuizzes}"
+									wrap="NoWrap"
+									class="welcomeContinueTrack">
+									<f:Card class="welcomeContinueCard">
+										<f:layoutData>
+											<FlexItemData baseSize="18rem" shrinkFactor="0" minWidth="0" />
+										</f:layoutData>
+										<f:header>
+											<card:Header title="{welcome>Description}" />
+										</f:header>
+										<f:content>
+											<VBox justifyContent="SpaceBetween" class="welcomeContinueCardContent">
+												<VBox>
+													<ProgressIndicator
+														percentValue="{welcome>completionPercent}"
+														displayValue="{welcome>completionLabel}" />
+													<Text text="{welcome>completedLabel}" class="sapUiSmallMarginTop" />
+												</VBox>
+												<Button
+													text="{i18n>goToQuiz}"
+													type="Emphasized"
+													press=".onOpenQuiz" />
+											</VBox>
+										</f:content>
+									</f:Card>
+								</HBox>
+							</content>
+						</ScrollContainer>
+					</VBox>
+				</VBox>
+
+				<VBox class="welcomeRecommendedSection sapUiMediumMarginBottom">
+					<Title text="{i18n>recommendedQuizzes}" level="H2" class="sapUiSmallMarginBottom" />
+					<SegmentedButton
+						selectedKey="{welcome>/recommendedCategory}"
+						selectionChange=".onRecommendedCategoryChange"
+						class="welcomeRecommendedTabs sapUiSmallMarginBottom">
+						<items>
+							<SegmentedButtonItem key="trending" text="{i18n>trendingTab}" />
+							<SegmentedButtonItem key="recent" text="{i18n>recentlyAddedTab}" />
+						</items>
+					</SegmentedButton>
+					<VBox class="welcomeRecommendedViewport">
+						<ScrollContainer
+							id="recommendedQuizzesScroll"
+							horizontal="true"
+							vertical="false"
+							height="15rem"
+							class="welcomeQuizGrid">
+							<content>
+								<HBox items="{welcome>/recommendedQuizzes}" class="welcomeRecommendedTrack">
+									<f:Card class="welcomeRecommendedCard">
+										<f:layoutData>
+											<FlexItemData baseSize="13rem" shrinkFactor="0" minWidth="0" />
+										</f:layoutData>
+										<f:header>
+											<card:Header title="{welcome>Description}" />
+										</f:header>
+										<f:content>
+											<VBox justifyContent="SpaceBetween" class="welcomeRecommendedCardContent">
+												<ObjectNumber
+													number="{welcome>attendeeCount}"
+													visible="{= ${welcome>/recommendedCategory} === 'trending' }"
+													unit="{= ${welcome>attendeeCount} === 1 ? ${i18n>attendee} : ${i18n>attendees} }" />
+												<ObjectNumber
+													number="{welcome>daysSinceUpload}"
+													unit="{i18n>daysSinceUpload}"
+													visible="{= ${welcome>/recommendedCategory} === 'recent' }"
+													class="welcomeRecommendedAge" />
+												<VBox class="welcomeRecommendedMeta sapUiSmallMarginTop">
+													<HBox alignItems="Center">
+														<Label text="{i18n>uploadedBy}" class="welcomeRecommendedMetaLabel" />
+														<Text text="{welcome>Upload_By_Name}" />
+													</HBox>
+													<HBox alignItems="Center">
+														<Label text="{i18n>uploadedOn}" class="welcomeRecommendedMetaLabel" />
+														<Text
+															text="{path: 'welcome>UploadOn', type: 'DateTime', constraints: {displayFormat: 'Date'}}" />
+													</HBox>
+													<HBox alignItems="Center">
+														<Label text="{i18n>questionCount}" class="welcomeRecommendedMetaLabel" />
+														<Text text="{welcome>Question_Count}" />
+													</HBox>
+												</VBox>
+												<Button
+													text="{i18n>goToQuiz}"
+													type="Emphasized"
+													press=".onOpenQuiz"
+													class="welcomeRecommendedAction" />
+											</VBox>
+										</f:content>
+									</f:Card>
+								</HBox>
+							</content>
+						</ScrollContainer>
+					</VBox>
+					<Text
+						text="{i18n>noRecommendedQuizzes}"
+						visible="{= ${welcome>/recommendedQuizzes}.length === 0 }"
+						class="sapUiMediumMarginTop sapUiContentLabelColor" />
+				</VBox>
+
+				<VBox
+					class="welcomeProgressCard sapUiMediumMarginBottom">
+					<HBox
+						alignItems="Center"
+						wrap="NoWrap"
+						class="welcomeProgressSummaryTrack">
+									<Title
+										text="{i18n>progressSummary}"
+										level="H2"
+										class="welcomeProgressSummaryTitle">
+										<layoutData>
+											<FlexItemData baseSize="25%" growFactor="0" shrinkFactor="1" minWidth="0" />
+										</layoutData>
+									</Title>
+									<HBox class="welcomeDivider" alignItems="Center">
+										<layoutData>
+											<FlexItemData shrinkFactor="0" />
+										</layoutData>
+									</HBox>
+									<HBox alignItems="Center" class="welcomeMetricTile">
+										<layoutData>
+											<FlexItemData baseSize="0" growFactor="1" shrinkFactor="1" minWidth="0" />
+										</layoutData>
+										<core:Icon
+											src="sap-icon://accept"
+											size="1.5rem"
+											decorative="true"
+											class="welcomeMetricIcon welcomeMetricMastered" />
+										<HBox alignItems="Baseline" class="welcomeMetricCardContent">
+												<ObjectNumber
+													number="{welcome>/progressSummary/mastered}"
+													class="welcomeMetricValue" />
+												<Text text="{i18n>mastered}" class="welcomeMetricLabel" />
+										</HBox>
+									</HBox>
+									<HBox class="welcomeDivider" alignItems="Center">
+										<layoutData>
+											<FlexItemData shrinkFactor="0" />
+										</layoutData>
+									</HBox>
+									<HBox alignItems="Center" class="welcomeMetricTile">
+										<layoutData>
+											<FlexItemData baseSize="0" growFactor="1" shrinkFactor="1" minWidth="0" />
+										</layoutData>
+										<core:Icon
+											src="sap-icon://complete"
+											size="1.5rem"
+											decorative="true"
+											class="welcomeMetricIcon welcomeMetricCompleted" />
+										<HBox alignItems="Baseline" class="welcomeMetricCardContent">
+												<ObjectNumber
+													number="{welcome>/progressSummary/completed}"
+													class="welcomeMetricValue" />
+												<Text text="{i18n>completed}" class="welcomeMetricLabel" />
+										</HBox>
+									</HBox>
+									<HBox class="welcomeDivider" alignItems="Center">
+										<layoutData>
+											<FlexItemData shrinkFactor="0" />
+										</layoutData>
+									</HBox>
+									<HBox alignItems="Center" class="welcomeMetricTile">
+										<layoutData>
+											<FlexItemData baseSize="0" growFactor="1" shrinkFactor="1" minWidth="0" />
+										</layoutData>
+										<core:Icon
+											src="sap-icon://refresh"
+											size="1.5rem"
+											decorative="true"
+											class="welcomeMetricIcon welcomeMetricNeedsPractice" />
+										<HBox alignItems="Baseline" class="welcomeMetricCardContent">
+												<ObjectNumber
+													number="{welcome>/progressSummary/needsPractice}"
+													class="welcomeMetricValue" />
+												<Text text="{i18n>needsPractice}" class="welcomeMetricLabel" />
+										</HBox>
+									</HBox>
+					</HBox>
+				</VBox>
+
+				<HBox wrap="NoWrap" class="welcomeInsightsRow sapUiMediumMarginBottom">
+					<Panel
+						headerText="{i18n>achievements}"
+						class="welcomeAchievementCard welcomeInsightsPanel">
+						<layoutData>
+							<FlexItemData baseSize="0" growFactor="1" shrinkFactor="1" minWidth="0" />
+						</layoutData>
+					<content>
+						<List showSeparators="Inner">
+							<CustomListItem>
+								<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMargin">
+									<HBox alignItems="Center" class="sapUiSmallMarginEnd">
+										<core:Icon src="sap-icon://badge" size="1.5rem" decorative="true" />
+										<VBox class="sapUiSmallMarginBegin">
+											<Title text="{i18n>achievementCompletedQuiz}" level="H4" />
+											<Text text="{i18n>achievementCompletedQuizDescription}" />
+										</VBox>
+									</HBox>
+									<ObjectStatus
+										visible="{welcome>/achievementsAvailable}"
+										text="{= ${welcome>/achievements/completedQuiz} ? ${i18n>achievementUnlocked} : ${i18n>achievementLocked} }"
+										icon="{= ${welcome>/achievements/completedQuiz} ? 'sap-icon://unlocked' : 'sap-icon://locked' }"
+										state="{= ${welcome>/achievements/completedQuiz} ? 'Success' : 'None' }" />
+								</HBox>
+							</CustomListItem>
+							<CustomListItem>
+								<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMargin">
+									<HBox alignItems="Center" class="sapUiSmallMarginEnd">
+										<core:Icon src="sap-icon://badge" size="1.5rem" decorative="true" />
+										<VBox class="sapUiSmallMarginBegin">
+											<Title text="{i18n>achievementMasteredQuiz}" level="H4" />
+											<Text text="{i18n>achievementMasteredQuizDescription}" />
+										</VBox>
+									</HBox>
+									<ObjectStatus
+										visible="{welcome>/achievementsAvailable}"
+										text="{= ${welcome>/achievements/masteredQuiz} ? ${i18n>achievementUnlocked} : ${i18n>achievementLocked} }"
+										icon="{= ${welcome>/achievements/masteredQuiz} ? 'sap-icon://unlocked' : 'sap-icon://locked' }"
+										state="{= ${welcome>/achievements/masteredQuiz} ? 'Success' : 'None' }" />
+								</HBox>
+							</CustomListItem>
+							<CustomListItem>
+								<HBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiSmallMargin">
+									<HBox alignItems="Center" class="sapUiSmallMarginEnd">
+										<core:Icon src="sap-icon://badge" size="1.5rem" decorative="true" />
+										<VBox class="sapUiSmallMarginBegin">
+											<Title text="{i18n>achievementPublishedQuiz}" level="H4" />
+											<Text text="{i18n>achievementPublishedQuizDescription}" />
+										</VBox>
+									</HBox>
+									<ObjectStatus
+										visible="{welcome>/achievementsAvailable}"
+										text="{= ${welcome>/achievements/publishedQuiz} ? ${i18n>achievementUnlocked} : ${i18n>achievementLocked} }"
+										icon="{= ${welcome>/achievements/publishedQuiz} ? 'sap-icon://unlocked' : 'sap-icon://locked' }"
+										state="{= ${welcome>/achievements/publishedQuiz} ? 'Success' : 'None' }" />
+								</HBox>
+							</CustomListItem>
+						</List>
+					</content>
+					</Panel>
+
+					<Panel
+						headerText="{i18n>bestPlayers}"
+						class="welcomePlayersCard welcomeInsightsPanel">
+						<layoutData>
+							<FlexItemData baseSize="0" growFactor="1" shrinkFactor="1" minWidth="0" />
+						</layoutData>
+					<content>
+						<Table
+							items="{welcome>/bestPlayers}"
+							noDataText="{i18n>noBestPlayers}"
+							inset="false"
+							popinLayout="GridSmall">
+							<columns>
+								<Column width="3rem" hAlign="Center">
+									<Text text="{i18n>rank}" />
+								</Column>
+								<Column>
+									<Text text="{i18n>player}" />
+								</Column>
+								<Column width="7rem" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+									<Text text="{i18n>mastered}" />
+								</Column>
+								<Column width="7rem" hAlign="End" minScreenWidth="Tablet" demandPopin="true">
+									<Text text="{i18n>completed}" />
+								</Column>
+							</columns>
+							<items>
+								<ColumnListItem vAlign="Middle">
+									<cells>
+										<ObjectStatus text="{welcome>Rank}" state="Information" inverted="true" />
+										<Text text="{welcome>SyncBy}" />
+										<ObjectNumber number="{welcome>Mastered}" />
+										<ObjectNumber number="{welcome>Completed}" />
+									</cells>
+								</ColumnListItem>
+							</items>
+						</Table>
+					</content>
+					</Panel>
+				</HBox>
+			</VBox>
+		</content>
+		<dependents>
+			<core:Fragment fragmentName="io.github.eborzykh.quizstudio.view.fragment.QuizCreationDialogs" type="XML" />
+		</dependents>
+	</Page>
+</mvc:View>

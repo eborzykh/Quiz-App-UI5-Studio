@@ -1,0 +1,241 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form">
+	<Dialog
+		id="aiCreateDialog"
+		class="quizActionDialog quizDialogTheme"
+		title="{i18n>createQuizWithAI}"
+		busy="{aiCreate>/busy}"
+		afterClose=".onAICreateDialogAfterClose"
+		contentWidth="32rem"
+		stretch="{device>/system/phone}"
+		verticalScrolling="true">
+		<content>
+			<VBox>
+				<MessageStrip
+					text="{i18n>demoDialogPreviewNotice}"
+					type="Information"
+					showIcon="true"
+					visible="{runtime>/isDemoMode}"
+					class="sapUiSmallMarginBottom" />
+				<MessageStrip
+					text="{aiCreate>/optionsWarning}"
+					type="Warning"
+					showIcon="true"
+					visible="{= !!${aiCreate>/optionsWarning} }"
+					class="sapUiSmallMarginBottom" />
+				<form:Form editable="true">
+					<form:layout>
+						<form:ColumnLayout
+							columnsM="1"
+							columnsL="1"
+							columnsXL="1"
+							labelCellsLarge="12" />
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiNewQuizName}" required="true" />
+									</form:label>
+									<form:fields>
+										<Input
+											id="aiCreateName"
+											value="{aiCreate>/p_Name}"
+											maxLength="100"
+											width="100%" />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiContent}" required="true" />
+									</form:label>
+									<form:fields>
+										<TextArea
+											id="aiCreateTopic"
+											value="{aiCreate>/p_Topic}"
+											height="8rem"
+											width="100%" />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiNumberOfQuestions}" required="true" />
+									</form:label>
+									<form:fields>
+										<StepInput
+											id="aiCreateCount"
+											value="{aiCreate>/p_Count}"
+											min="1"
+											max="32767"
+											step="1"
+											width="10rem" />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiApiKey}" required="true" />
+									</form:label>
+									<form:fields>
+										<Input
+											id="aiCreateKey"
+											value="{aiCreate>/p_Key}"
+											type="Password"
+											maxLength="50"
+											autocomplete="false"
+											width="100%" />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiModel}" required="true" />
+									</form:label>
+									<form:fields>
+										<Select
+											id="aiCreateModel"
+											selectedKey="{aiCreate>/p_Model}"
+											items="{aiCreate>/modelOptions}"
+											enabled="{= ${aiCreate>/modelOptions}.length > 0 }"
+											width="100%">
+											<core:Item
+												key="{aiCreate>Model}"
+												text="{aiCreate>ModelText}" />
+										</Select>
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+			</VBox>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>generateQuiz}"
+				type="Emphasized"
+				enabled="{= !${runtime>/isDemoMode} &amp;&amp; !${aiCreate>/busy} }"
+				press=".onSubmitAIQuizCreate" />
+		</beginButton>
+		<endButton>
+			<Button
+				text="{i18n>cancel}"
+				press=".onCancelAICreate" />
+		</endButton>
+	</Dialog>
+	<Dialog
+		id="triviaCreateDialog"
+		class="quizActionDialog quizDialogTheme"
+		title="{i18n>createQuizWithTrivia}"
+		busy="{trivia>/busy}"
+		contentWidth="32rem"
+		stretch="{device>/system/phone}"
+		verticalScrolling="true">
+		<content>
+			<VBox>
+				<MessageStrip
+					text="{i18n>demoDialogPreviewNotice}"
+					type="Information"
+					showIcon="true"
+					visible="{runtime>/isDemoMode}"
+					class="sapUiSmallMarginBottom" />
+				<MessageStrip
+					text="{trivia>/optionsWarning}"
+					type="Warning"
+					showIcon="true"
+					visible="{= !!${trivia>/optionsWarning} }"
+					class="sapUiSmallMarginBottom" />
+				<form:Form editable="true">
+					<form:layout>
+						<form:ColumnLayout
+							columnsM="1"
+							columnsL="1"
+							columnsXL="1"
+							labelCellsLarge="12" />
+					</form:layout>
+					<form:formContainers>
+						<form:FormContainer>
+							<form:formElements>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiNewQuizName}" required="true" />
+									</form:label>
+									<form:fields>
+										<Input
+											id="triviaCreateName"
+											value="{trivia>/p_Name}"
+											maxLength="100"
+											width="100%" />
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>triviaCategory}" />
+									</form:label>
+									<form:fields>
+										<Select
+											id="triviaCreateCategory"
+											selectedKey="{trivia>/p_Category}"
+											items="{trivia>/categoryOptions}"
+											forceSelection="false"
+											enabled="{= ${trivia>/categoryOptions}.length > 0 }"
+											width="100%">
+											<core:Item
+												key="{trivia>Category}"
+												text="{trivia>CategoryText}" />
+										</Select>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>triviaDifficulty}" />
+									</form:label>
+									<form:fields>
+										<Select
+											id="triviaCreateDifficulty"
+											selectedKey="{trivia>/p_Difficulty}"
+											items="{trivia>/difficultyOptions}"
+											forceSelection="false"
+											enabled="{= ${trivia>/difficultyOptions}.length > 0 }"
+											width="100%">
+											<core:Item
+												key="{trivia>Difficulty}"
+												text="{trivia>DifficultyText}" />
+										</Select>
+									</form:fields>
+								</form:FormElement>
+								<form:FormElement>
+									<form:label>
+										<Label text="{i18n>aiNumberOfQuestions}" required="true" />
+									</form:label>
+									<form:fields>
+										<StepInput
+											id="triviaCreateCount"
+											value="{trivia>/p_Count}"
+											min="1"
+											max="32767"
+											step="1"
+											width="10rem" />
+									</form:fields>
+								</form:FormElement>
+							</form:formElements>
+						</form:FormContainer>
+					</form:formContainers>
+				</form:Form>
+			</VBox>
+		</content>
+		<beginButton>
+			<Button
+				text="{i18n>createQuiz}"
+				type="Emphasized"
+				enabled="{= !${runtime>/isDemoMode} &amp;&amp; !${trivia>/busy} }"
+				press=".onSubmitTriviaQuiz" />
+		</beginButton>
+		<endButton>
+			<Button
+				text="{i18n>cancel}"
+				press=".onCancelTriviaCreate" />
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>
